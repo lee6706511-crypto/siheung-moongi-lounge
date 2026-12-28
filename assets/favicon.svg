@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="시흥 뭉이네 라운지">
+  <rect width="64" height="64" rx="18" fill="#16213A"/>
+  <path d="M13 29 L18 11 L31 21 Z" fill="#F0643C"/>
+  <path d="M51 29 L46 11 L33 21 Z" fill="#F0643C"/>
+  <circle cx="32" cy="37" r="17" fill="#FAF7F2"/>
+  <circle cx="25" cy="36" r="2.6" fill="#16213A"/>
+  <circle cx="39" cy="36" r="2.6" fill="#16213A"/>
+  <circle cx="20.6" cy="41.6" r="2.1" fill="#F7AE94"/>
+  <circle cx="43.4" cy="41.6" r="2.1" fill="#F7AE94"/>
+  <path d="M28.4 42.6 Q32 46.2 35.6 42.6" fill="none" stroke="#F0643C" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

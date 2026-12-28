@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인정보처리방침 — 시흥 뭉이네 라운지</title>
+  <meta name="description" content="시흥 뭉이네 라운지의 개인정보처리방침입니다. 수집하는 정보, 쿠키와 광고 서비스, 이용자의 권리를 안내합니다.">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .doc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+    }
+    .doc-top__back {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .doc-top__back:hover { border-color: rgba(240, 100, 60, 0.4); color: var(--accent-ink); }
+    .doc-head { padding: 26px 0 8px; }
+    .doc-head h1 {
+      margin: 10px 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(32px, 5vw, 48px);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .doc-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .doc-notice {
+      margin: 22px 0 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px dashed rgba(240, 100, 60, 0.45);
+      background: var(--accent-soft);
+      color: #8a3a1e;
+      font-size: 13.5px;
+      line-height: 1.75;
+      font-weight: 500;
+    }
+    .doc-body {
+      margin: 26px 0 0;
+      padding: 30px clamp(20px, 4vw, 40px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+    .doc-body section + section { margin-top: 28px; padding-top: 26px; border-top: 1px dashed var(--line); }
+    .doc-body h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .doc-body p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
+    .doc-body p:last-child { margin-bottom: 0; }
+    .doc-body ul { margin: 8px 0 10px; padding-left: 20px; font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); }
+    .doc-body li { margin-bottom: 4px; }
+    .doc-body a { color: var(--accent-ink); font-weight: 700; }
+    .doc-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13.5px; }
+    .doc-table th, .doc-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.65; }
+    .doc-table th { background: var(--bg); color: var(--ink); font-weight: 700; white-space: nowrap; width: 32%; }
+    .doc-foot {
+      margin: 26px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .doc-foot a { color: var(--ink-soft); font-weight: 700; text-decoration: none; }
+    @media (max-width: 560px) {
+      .doc-body { padding: 22px 18px; }
+      .doc-table th, .doc-table td { display: block; width: 100%; }
+      .doc-table th { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container doc-top">
+      <a class="brand" href="index.html" aria-label="시흥 뭉이네 라운지 홈으로">
+        <span class="brand__mark" aria-hidden="true"><img src="assets/favicon.svg" alt="" width="38" height="38"></span>
+        <span class="brand__text">
+          <span class="brand__name">시흥 뭉이네 라운지</span>
+          <span class="brand__tag">반려동물 자랑 · 시흥 소식 · 우리동네</span>
+        </span>
+      </a>
+      <a class="doc-top__back" href="index.html">← 홈으로 돌아가기</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-head">
+      <p class="kicker">PRIVACY POLICY</p>
+      <h1>개인정보처리방침</h1>
+      <p>시행일 · 2026년 12월 28일</p>
+      <p class="doc-notice">
+        📝 이 문서는 공개 전 검수를 위해 만든 <strong>기본 초안</strong>입니다. 실제 운영 전에 문의 이메일 주소 등 연락처를 채우고,
+        광고·제휴·후원 서비스를 연결하면 해당 사업자 정보와 내용을 보완해 주세요.
+      </p>
+    </div>
+
+    <div class="doc-body">
+      <section>
+        <h2>1. 개요</h2>
+        <p>시흥 뭉이네 라운지(이하 “사이트”)는 시흥의 동네 소식과 반려동물 자랑, 개인의 AI 창작물, 직접 만든 앱 소개를 모아 공개하는 개인 미디어 사이트입니다. 사이트는 이용자의 개인정보를 소중하게 생각하며, 관련 법령과 아래 방침에 따라 최소한으로만 정보를 처리합니다.</p>
+        <p>사이트는 로그인·회원가입 기능이 없으며, 이용자가 직접 이름·전화번호·주소를 입력하는 입력 칸도 두고 있지 않습니다.</p>
+      </section>
+
+      <section>
+        <h2>2. 처리하는 정보</h2>
+        <table class="doc-table">
+          <tbody>
+            <tr>
+              <th>자동으로 수집되는 정보</th>
+              <td>접속 IP 주소, 브라우저·기기 정보, 방문 일시, 방문한 페이지, 유입 경로, 쿠키(Cookie) — 사이트 운영·통계·광고를 위해 웹 서버와 외부 서비스가 자동으로 기록할 수 있습니다.</td>
+            </tr>
+            <tr>
+              <th>이용자가 보내는 정보</th>
+              <td>이메일 등으로 협찬·제휴 문의를 보내는 경우, 문의 내용과 답변을 위해 이용자가 제공한 연락처·이름·문의 내용. (현재 문의 이메일을 준비 중이며, 문의 기능이 열린 뒤에만 해당됩니다.)</td>
+            </tr>
+            <tr>
+              <th>검색·필터 설정</th>
+              <td>카테고리 필터와 “광고·수익화 슬롯 ON/OFF” 설정값은 이용자 브라우저에만 저장되며 서버로 전송되지 않습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. 정보의 이용 목적</h2>
+        <ul>
+          <li>사이트 콘텐츠 제공과 화면 개선, 이용자 설정 유지</li>
+          <li>방문 통계를 통한 인기 콘텐츠 파악</li>
+          <li>협찬·제휴 문의에 대한 확인과 회신</li>
+          <li>광고·제휴 서비스(Google AdSense, 쿠팡 파트너스 등)를 통한 수익 활동</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. 보유 및 이용 기간</h2>
+        <p>자동 수집 정보는 외부 서비스(웹 호스팅, 통계 도구, 광고 사업자)의 정책에 따른 기간 동안 보관된 뒤 파기됩니다. 문의 내용은 문의 처리와 응대에 필요한 기간이 지나면 지체 없이 파기합니다.</p>
+      </section>
+
+      <section>
+        <h2>5. 쿠키(Cookie)와 외부 서비스</h2>
+        <p>사이트는 광고·제휴·통계를 위해 아래와 같은 외부 서비스를 이용할 수 있습니다. 해당 사업자는 자체 쿠키를 사용해 맞춤형 광고를 제공하거나 구매를 확인할 수 있습니다.</p>
+        <ul>
+          <li><strong>Google AdSense</strong> — 방문 기록을 바탕으로 한 광고 노출을 위해 쿠키를 사용할 수 있습니다. 맞춤형 광고 설정은 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 변경할 수 있습니다.</li>
+          <li><strong>쿠팡 파트너스</strong> — 제휴 링크를 통해 상품 페이지로 이동한 경우, 구매 확인을 위해 쿠팡의 쿠키·추적 기술이 사용될 수 있습니다.</li>
+          <li><strong>웹 호스팅·외부 지도·폰트</strong> — 페이지 표시를 위해 접속 기록이 남을 수 있습니다.</li>
+          <li><strong>후원·디지털 콘텐츠 판매 서비스</strong> — 연결되는 경우 해당 서비스의 개인정보처리방침이 적용됩니다.</li>
+        </ul>
+        <p>이용자는 브라우저 설정에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 다만 쿠키를 차단하면 일부 기능이나 광고가 평소와 다르게 보일 수 있습니다.</p>
+      </section>
+
+      <section>
+        <h2>6. 외부 링크</h2>
+        <p>사이트에는 유튜브 채널, 재생목록, 제휴 상품 페이지 등 외부 사이트로 연결되는 링크가 포함됩니다. 외부 사이트로 이동한 뒤에는 외부 사이트의 개인정보처리방침이 적용되므로, 각 사이트의 안내를 확인해 주세요.</p>
+      </section>
+
+      <section>
+        <h2>7. 이용자의 권리</h2>
+        <p>이용자는 자신의 정보가 어떻게 처리되는지 확인을 요청하거나, 문의로 보낸 정보의 삭제를 요청할 수 있습니다. 요청은 사이트의 협찬·제휴 문의 채널을 통해 받습니다.</p>
+      </section>
+
+      <section>
+        <h2>8. 안전성 확보 조치</h2>
+        <ul>
+          <li>사이트는 회원 정보를 저장하지 않고, 공개 배포 시 HTTPS(GitHub Pages)를 사용합니다.</li>
+          <li>운영에 필요한 비밀번호·키 값은 사이트 코드와 문서에 기록하지 않습니다.</li>
+          <li>문의 글이나 캡처를 게시할 때에는 연락처·주소 등 개인정보가 드러나지 않게 주의합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. 문의처</h2>
+        <p>개인정보 처리와 관련한 문의는 사이트의 「수익화·협찬 안내」 영역에 있는 <strong>협찬·제휴 문의</strong> 버튼을 통해 보내 주세요. <em>문의 이메일 주소는 준비 중이며, 등록 후 이 페이지에 반영합니다.</em></p>
+      </section>
+
+      <section>
+        <h2>10. 방침의 변경</h2>
+        <p>광고·제휴·후원 등 새로운 기능이 추가되면 본 방침의 내용을 보완하고, 변경 사항을 이 페이지에 공지합니다.</p>
+      </section>
+    </div>
+
+    <div class="doc-foot">
+      <span>© 2026 시흥 뭉이네 라운지 · 개인정보처리방침 (초안)</span>
+      <a href="index.html">← 시흥 뭉이네 라운지 홈으로</a>
+    </div>
+  </main>
+</body>
+</html>

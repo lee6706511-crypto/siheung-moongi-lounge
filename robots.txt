@@ -1,0 +1,5 @@
+# 시흥 뭉이네 라운지 — 검색엔진 크롤링 안내
+User-agent: *
+Allow: /
+
+Sitemap: https://lee6706511-crypto.github.io/siheung-moongi-lounge/sitemap.xml
