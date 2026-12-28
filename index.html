@@ -46,7 +46,7 @@
       </a>
 
       <nav class="topnav" aria-label="주요 메뉴">
-        <a href="#feed" data-tab-link="pets">반려동물 자랑</a>
+        <a class="topnav__pet" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>반려동물 자랑 <span class="ext-arrow" aria-hidden="true">↗</span></a>
         <a href="#feed" data-tab-link="siheung">시흥 소식</a>
         <a href="#feed" data-tab-link="creative">AI 창작</a>
         <a href="#feed" data-tab-link="apps">만든 앱</a>
@@ -67,6 +67,11 @@
         </h1>
         <p class="hero__lede" data-brand-intro>시흥의 동네 소식, 사랑스러운 반려동물 자랑, AI 창작과 생활 앱을 한 자리에 모았습니다. 구경하고, 가져가고, 함께 나눠요.</p>
 
+        <div class="hero__cta">
+          <a class="btn btn--pet btn--lg" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 동네 반려동물 자랑 바로가기 <span class="ext-arrow" aria-hidden="true">↗</span></a>
+          <span class="hero__cta-note">동네 반려동물 자랑방 — 사진 피드 · 이달의 TOP 7 · 글쓰기</span>
+        </div>
+
         <form class="search" id="heroSearchForm" role="search" aria-label="사이트 검색">
           <svg class="search__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <input id="searchInput" name="q" type="search" placeholder="찾아보기 — 해돋이, 버스, 뭉이, 골프…" autocomplete="off" aria-label="콘텐츠 검색">
@@ -76,7 +81,7 @@
         <div class="hero__quick">
           <a class="pill-link" data-youtube-channel href="https://www.youtube.com/@이동현-v4y" target="_blank" rel="noopener noreferrer">▶ 유튜브 「뿌꾸」</a>
           <a class="pill-link" data-youtube-playlist href="https://www.youtube.com/playlist?list=PLZWrK6kxpkwY" target="_blank" rel="noopener noreferrer">🐱 뭉이 시리즈 재생목록</a>
-          <a class="pill-link" href="#feed" data-tab-link="pets">🐾 반려동물 자랑 모아보기</a>
+          <a class="pill-link" href="#feed" data-tab-link="pets">🐱 뭉이 이야기 모아보기</a>
         </div>
 
         <p class="hero__issue" data-brand-issue>Vol. 01 · 2026.12.28</p>
@@ -129,12 +134,13 @@
       <div class="pets-spot" id="petsSpotlight" hidden>
         <span class="pets-spot__emoji" aria-hidden="true">🐶</span>
         <div class="pets-spot__text">
-          <strong>우리동네 댕냥자랑 — 동네 반려동물 자랑 앱</strong>
-          <span>동네 반려견·반려묘 자랑 사진을 올리고 함께 구경하는 우리 동네 커뮤니티 앱도 만들고 있어요. 반려동물 자랑은 이 앱으로도 이어집니다.</span>
+          <strong>우리동네 댕냥자랑 — 동네 반려동물 자랑방</strong>
+          <span>동네 반려견·반려묘 사진을 올리고 함께 구경하는 우리 동네 피드예요. 사진 피드, 이달의 TOP 7, 글쓰기까지 바로 이용해 보세요.</span>
+          <span class="pets-spot__hint">무료 서버 특성상 처음 접속 시 깨어나는 데 약 30~50초 걸릴 수 있어요.</span>
         </div>
         <div class="pets-spot__actions">
-          <button class="btn btn--primary btn--sm" type="button" data-open="a-pet">앱 소개 보기</button>
-          <button class="link-btn" type="button" data-tab-link="apps">만든 앱에서 보기 →</button>
+          <a class="btn btn--primary btn--sm" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 동네 반려동물 자랑방 열기 (피드·TOP 7·글쓰기) <span class="ext-arrow" aria-hidden="true">↗</span></a>
+          <button class="btn btn--ghost btn--sm" type="button" data-open="a-pet">앱 소개 보기</button>
         </div>
       </div>
 
@@ -318,7 +324,7 @@
         </div>
         <div class="footer-col">
           <h4>둘러보기</h4>
-          <a href="#feed" data-tab-link="pets">🐾 반려동물 자랑</a>
+          <a href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 반려동물 자랑 <span class="ext-arrow" aria-hidden="true">↗</span></a>
           <a href="#feed" data-tab-link="siheung">📍 시흥 소식</a>
           <a href="#feed" data-tab-link="creative">🎬 AI 창작</a>
           <a href="#feed" data-tab-link="apps">📱 만든 앱</a>

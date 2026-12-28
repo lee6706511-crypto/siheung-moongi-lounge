@@ -77,6 +77,11 @@
         a.setAttribute("href", links.youtubeMoongiPlaylist);
       });
     }
+    if (links.petTown) {
+      $$("[data-pet-town]").forEach(function (a) {
+        a.setAttribute("href", links.petTown);
+      });
+    }
 
     var contactLabel = (CFG.contact && CFG.contact.label) || "이메일 문의 준비 중";
     setText("[data-contact-label]", contactLabel);
