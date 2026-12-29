@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>능곡동 주정차 CCTV 지도 — 시흥 뭉이네 라운지</title>
+  <meta name="description" content="시흥시 능곡동 고정형 불법주정차 단속 CCTV 6곳을 지도와 표로 한눈에. 인접 동네(장현·장곡·하중·군자) CCTV와 신호·과속 무인단속카메라도 켜서 볼 수 있습니다.">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="author" content="시흥 뭉이네 라운지">
+  <link rel="canonical" href="https://lee6706511-crypto.github.io/siheung-moongi-lounge/neunggok-parking-map.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="시흥 뭉이네 라운지">
+  <meta property="og:title" content="능곡동 주정차 CCTV 지도 — 시흥 뭉이네 라운지">
+  <meta property="og:description" content="시흥시 능곡동 고정형 불법주정차 단속 CCTV 6곳을 지도로 한눈에. 인접 동네·신호·과속 카메라 토글 지원.">
+  <meta property="og:url" content="https://lee6706511-crypto.github.io/siheung-moongi-lounge/neunggok-parking-map.html">
+  <meta property="og:image" content="https://lee6706511-crypto.github.io/siheung-moongi-lounge/assets/creative-gaetgol-snow.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-soft: #f3eee6;
+      --surface: #ffffff;
+      --ink: #16213a;
+      --ink-soft: #3a4763;
+      --muted: #68718a;
+      --line: rgba(22, 33, 58, 0.1);
+      --line-strong: rgba(22, 33, 58, 0.18);
+      --accent: #f0643c;
+      --accent-ink: #c1441f;
+      --accent-soft: #fdeee7;
+      --red: #d93a30;
+      --red-soft: #fdecea;
+      --orange: #e07b00;
+      --orange-soft: #fff3e0;
+      --blue: #1e6fc4;
+      --blue-soft: #e8f1fd;
+      --font-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+      --font-serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
+      --shadow-sm: 0 1px 2px rgba(22, 33, 58, 0.04), 0 10px 26px -16px rgba(22, 33, 58, 0.22);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 640px 460px at 78% 120px, rgba(240, 100, 60, 0.13), transparent 70%),
+        radial-gradient(ellipse 560px 420px at 10% 40px, rgba(47, 75, 155, 0.08), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    a { color: var(--accent-ink); }
+    button { font: inherit; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: saturate(1.5) blur(14px);
+      -webkit-backdrop-filter: saturate(1.5) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner {
+      width: min(1160px, 100% - 32px); margin: 0 auto; min-height: 62px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      color: var(--ink); font-weight: 700; font-size: 13.5px; text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .back:hover { background: var(--accent-soft); color: var(--accent-ink); border-color: rgba(240,100,60,.35); }
+    .topbar__title { font-family: var(--font-serif); font-weight: 900; font-size: 15.5px; letter-spacing: -.01em; color: var(--ink); }
+
+    .wrap { width: min(1160px, 100% - 32px); margin: 0 auto; padding-bottom: 30px; }
+
+    .hero { padding: 30px 0 6px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
+      font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: var(--accent-ink);
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      margin: 0; font-family: var(--font-serif); font-weight: 900;
+      font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; letter-spacing: -.02em;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lede { margin: 12px 0 0; max-width: 46em; color: var(--ink-soft); font-size: clamp(14.5px, 1.5vw, 16.5px); }
+    .lede strong { color: var(--ink); font-weight: 800; }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .stat {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat b { color: var(--ink); font-weight: 800; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+    .dot--red { background: var(--red); }
+    .dot--orange { background: var(--orange); }
+    .dot--blue { background: var(--blue); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); padding: clamp(14px, 2vw, 22px); margin-top: 16px;
+      scroll-margin-top: 76px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 9px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--muted);
+      transition: all .18s ease; user-select: none;
+    }
+    .chip b { font-weight: 800; }
+    .chip:hover { border-color: var(--line-strong); color: var(--ink); }
+    .chip .dot { opacity: .45; }
+    .chip.is-on .dot { opacity: 1; }
+    .chip[data-layer="neunggok"].is-on { border-color: var(--red); background: var(--red-soft); color: #8f1d16; }
+    .chip[data-layer="nearby"].is-on { border-color: var(--orange); background: var(--orange-soft); color: #8a4a00; }
+    .chip[data-layer="traffic"].is-on { border-color: var(--blue); background: var(--blue-soft); color: #0d4a8c; }
+    .chips__hint { font-size: 12px; color: var(--muted); }
+
+    .map {
+      height: clamp(380px, 62vh, 560px);
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #e9eef5;
+      z-index: 1;
+    }
+    .map__note { margin: 9px 2px 0; font-size: 12px; color: var(--muted); }
+
+    .pin-wrap { background: none; border: none; }
+    .pin {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 15px; line-height: 1;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(22, 33, 58, 0.35);
+    }
+    .pin--red { background: var(--red); }
+    .pin--orange { background: var(--orange); }
+    .pin--blue { background: var(--blue); }
+    .pin.is-active { box-shadow: 0 0 0 3px rgba(240, 100, 60, 0.55), 0 4px 12px rgba(22, 33, 58, 0.35); }
+
+    .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: 0 18px 40px -20px rgba(22,33,58,.55); }
+    .leaflet-popup-content { margin: 14px 16px 14px; line-height: 1.5; }
+    .pop { font-family: var(--font-sans); color: var(--ink); }
+    .pop__cat {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 6px;
+    }
+    .pop__cat--red { background: var(--red-soft); color: #8f1d16; }
+    .pop__cat--orange { background: var(--orange-soft); color: #8a4a00; }
+    .pop__cat--blue { background: var(--blue-soft); color: #0d4a8c; }
+    .pop h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.35; }
+    .pop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12.5px; }
+    .pop dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    .pop dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .pop__links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .pop__links a {
+      display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--line-strong); color: var(--ink); background: var(--bg);
+    }
+    .pop__links a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+
+    .criteria__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .criteria h2, .table-head h2, .sources h2 {
+      margin: 0 0 10px; font-family: var(--font-serif); font-weight: 900; letter-spacing: -.02em;
+      font-size: clamp(19px, 2.3vw, 24px);
+    }
+    .crit { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .crit li {
+      display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start;
+      padding: 11px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line);
+      font-size: 14px; color: var(--ink-soft);
+    }
+    .crit .ico { font-size: 19px; line-height: 1.2; text-align: center; }
+    .crit strong { color: var(--ink); font-weight: 800; display: block; margin-bottom: 2px; }
+    .crit .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .side-box {
+      padding: 14px 15px; border-radius: 16px; background: var(--accent-soft);
+      border: 1px solid rgba(240, 100, 60, 0.22); font-size: 13.5px; color: #6b2c16;
+    }
+    .side-box h3 { margin: 0 0 7px; font-size: 14.5px; font-weight: 800; color: var(--accent-ink); }
+    .side-box ol { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+    .side-box p { margin: 9px 0 0; font-size: 12.5px; color: #7a452f; }
+    .side-box .warn {
+      margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(193, 68, 31, 0.3);
+      font-size: 12.5px; color: #6b2c16;
+    }
+
+    .table-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+    .table-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .table-head .count { font-size: 13px; font-weight: 800; color: var(--accent-ink); margin-left: 6px; }
+    .table-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--line); }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px; }
+    thead th {
+      text-align: left; font-weight: 800; font-size: 12.5px; color: var(--ink-soft);
+      background: var(--bg-soft); padding: 10px 12px; white-space: nowrap;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+    tbody tr { cursor: pointer; transition: background .15s; }
+    tbody tr:hover, tbody tr:focus-visible { background: var(--accent-soft); outline: none; }
+    tbody tr.is-active { background: var(--accent-soft); }
+    td.name { font-weight: 700; color: var(--ink); min-width: 150px; }
+    td.addr { min-width: 190px; }
+    td.addr small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    }
+    .badge--red { background: var(--red-soft); color: #8f1d16; }
+    .badge--orange { background: var(--orange-soft); color: #8a4a00; }
+    .badge--blue { background: var(--blue-soft); color: #0d4a8c; }
+    .empty-row td { text-align: center; color: var(--muted); padding: 22px 12px; cursor: default; }
+
+    .sources { font-size: 13px; color: var(--ink-soft); }
+    .sources ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .sources li strong { color: var(--ink); }
+    .sources .src-note {
+      margin-top: 12px; padding: 11px 13px; border-radius: 14px; background: var(--bg);
+      border: 1px solid var(--line); font-size: 12.5px; color: var(--ink-soft);
+    }
+    .sources .src-note b { color: var(--ink); }
+    .sources a { overflow-wrap: anywhere; }
+
+    .site-footer { border-top: 1px solid var(--line); margin-top: 6px; padding: 22px 0 34px; }
+    .site-footer .inner { width: min(1160px, 100% - 32px); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+    .site-footer a { color: var(--ink-soft); font-weight: 700; text-decoration: none; }
+    .site-footer a:hover { color: var(--accent-ink); }
+
+    .noscript-note { width: min(1160px, 100% - 32px); margin: 12px auto 0; padding: 11px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; }
+
+    @media (max-width: 880px) {
+      .criteria__grid { grid-template-columns: 1fr; gap: 12px; }
+      .topbar__title { font-size: 14px; }
+    }
+    @media (max-width: 620px) {
+      .wrap, .topbar__inner, .site-footer .inner { width: min(1160px, 100% - 24px); }
+      .hero { padding: 18px 0 2px; }
+      .lede { font-size: 13.5px; margin-top: 8px; }
+      .stats { display: none; }
+      .topbar__title { display: none; }
+      .card { border-radius: 18px; margin-top: 12px; }
+      .map { height: clamp(380px, 60vh, 480px); }
+      .chip { font-size: 12.5px; padding: 8px 12px; }
+      .chips__hint { width: 100%; }
+      .topbar__inner { padding: 6px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="back" href="index.html">← 시흥 뭉이네 라운지로 돌아가기</a>
+      <span class="topbar__title">🗺️ 능곡동 주정차 CCTV 지도</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">시흥시 능곡동 · 주정차 단속 안내</p>
+      <h1 id="pageTitle">능곡동 주정차위반 <em>단속 CCTV</em> 지도</h1>
+      <p class="lede">능곡동 고정형 불법주정차 단속 CCTV <strong>6곳</strong>을 한눈에 보여 드려요. 인접 동네(장현·장곡·하중·군자) 고정형 CCTV <strong>21곳</strong>과 능곡동 신호·과속 무인단속카메라 <strong>9대</strong>는 필요할 때만 켜서 볼 수 있습니다.</p>
+      <div class="stats" aria-label="수록 지점 수">
+        <span class="stat"><span class="dot dot--red" aria-hidden="true"></span>능곡동 주정차 CCTV <b>6곳</b></span>
+        <span class="stat"><span class="dot dot--orange" aria-hidden="true"></span>인접 동네 주정차 CCTV <b>21곳</b></span>
+        <span class="stat"><span class="dot dot--blue" aria-hidden="true"></span>신호·과속 단속카메라 <b>9대</b></span>
+      </div>
+    </section>
+
+    <section class="card" id="mapCard" aria-label="지도와 표시 항목">
+      <div class="chips" role="group" aria-label="지도 표시 항목 켜고 끄기">
+        <button type="button" class="chip is-on" data-layer="neunggok" aria-pressed="true"><span class="dot dot--red" aria-hidden="true"></span>능곡동 주정차 CCTV <b>6</b></button>
+        <button type="button" class="chip" data-layer="nearby" aria-pressed="false"><span class="dot dot--orange" aria-hidden="true"></span>인접 동네 주정차 CCTV <b>21</b></button>
+        <button type="button" class="chip" data-layer="traffic" aria-pressed="false"><span class="dot dot--blue" aria-hidden="true"></span>신호·과속 단속카메라(능곡동) <b>9</b></button>
+        <span class="chips__hint">버튼을 켜고 끄면 지도 핀과 아래 표가 함께 바뀌어요.</span>
+      </div>
+      <div id="map" class="map" role="region" aria-label="능곡동 주정차 단속 CCTV 지도"></div>
+      <p class="map__note">지도 © OpenStreetMap contributors · 핀을 누르면 주소·설치년월·카메라 대수와 지도 앱 링크가 열립니다.</p>
+    </section>
+
+    <section class="card criteria" aria-labelledby="critTitle">
+      <div class="criteria__grid">
+        <div>
+          <h2 id="critTitle">🚨 단속 기준 한눈에 보기</h2>
+          <ul class="crit">
+            <li><span class="ico" aria-hidden="true">⏱️</span><span><strong>고정형 CCTV 단속 대상</strong>주정차 금지구역에 10분 이상 주차한 차량 — 운전자 탑승 시에도 단속<span class="sub">시흥시 주정차 민원서비스 「CCTV 단속 안내」</span></span></li>
+            <li><span class="ico" aria-hidden="true">🕗</span><span><strong>단속 운영시간</strong>평일 08:00~21:00 · 주말 09:00~18:00<span class="sub">2023.10.11.부터 적용된 시흥시 운영 기준</span></span></li>
+            <li><span class="ico" aria-hidden="true">🍚</span><span><strong>점심시간 유예(푸드타임)</strong>11:30~13:30 (2시간) — 이 시간에는 단속을 유예<span class="sub">단, 아래 6대 구역과 안전 침해 주차는 예외</span></span></li>
+            <li><span class="ico" aria-hidden="true">📲</span><span><strong>사전알림 서비스 「휘슬」</strong>2026-04-01부터 통합 주정차 단속 사전알림 앱 「휘슬」로 운영 — 고정형 단속 알림은 정상 제공<span class="sub">기존 사전알림 서비스는 2026-04-01 종료 · 주행형 단속 알림은 국가정보자원관리원 화재 여파로 중단</span></span></li>
+          </ul>
+        </div>
+        <aside class="side-box" aria-label="유예 제외 6대 구역">
+          <h3>유예 제외 6대 구역 (주민신고제)</h3>
+          <ol>
+            <li>소화전 반경 5m 이내</li>
+            <li>교차로 모퉁이 5m 이내</li>
+            <li>버스정류소 10m 이내</li>
+            <li>횡단보도 (정지선 침범)</li>
+            <li>초등학교 정문 앞 도로</li>
+            <li>인도(보도)</li>
+          </ol>
+          <p>이 6곳은 점심시간·유예시간에도 그대로 단속됩니다.</p>
+          <div class="warn">⚠️ 시흥시 「CCTV 단속 안내」 표에는 고정형 CCTV 단속일시가 <b>‘상시’</b>로 적혀 있어요. 운영시간·유예는 정책에 따라 달라질 수 있으니 현장 안내판과 시흥시 공고를 꼭 확인해 주세요.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="listTitle">
+      <div class="table-head">
+        <h2 id="listTitle">📍 단속 지점 목록 <span class="count" id="rowCount" aria-live="polite"></span></h2>
+        <p>표의 행을 누르면 지도에서 그 위치로 이동하고 상세 정보가 열립니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">현장명</th>
+              <th scope="col">주소</th>
+              <th scope="col">설치</th>
+              <th scope="col">카메라 / 제한속도</th>
+              <th scope="col">촬영방면 · 비고</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card sources" aria-labelledby="srcTitle">
+      <h2 id="srcTitle">📚 출처 · 기준일</h2>
+      <ul>
+        <li><strong>공공데이터포털 「경기도_시흥시_불법주정차단속CCTV현황_20260928」</strong> — 163건, 데이터 기준일 2026-09-28 (등록 2026-10-02). 이 중 능곡동 2곳, 인접 동네(장현·장곡·하중) 12곳. <a href="https://www.data.go.kr/data/15040618/fileData.do" target="_blank" rel="noopener noreferrer">data.go.kr/data/15040618</a></li>
+        <li><strong>시흥시 주정차 종합 지도서비스 (주정차단속 CCTV 레이어)</strong> — 2026-12-29 조회. 공공데이터포털 파일에 아직 없는 능곡동 4곳과 인접 동네(장현·장곡·군자) 9곳을 추가 확인. <a href="https://www.siheung.go.kr/car/kmap/kmap_area_search.gs" target="_blank" rel="noopener noreferrer">siheung.go.kr/car/kmap</a></li>
+        <li><strong>시흥시 주정차 민원서비스 「CCTV 단속 안내」</strong> — 고정형 CCTV 설치현황(2023-06-30 기준, 능곡 국민은행앞·능곡 베스트프라자앞 수록)과 단속 대상(10분 이상). <a href="https://www.siheung.go.kr/car/vinf/cctv_info.gs" target="_blank" rel="noopener noreferrer">siheung.go.kr/car/vinf/cctv_info.gs</a></li>
+        <li><strong>시흥시 「주민신고제」 안내</strong> — 6대 불법주정차 금지구역. <a href="https://www.siheung.go.kr/car/inst/rsdnt_rept_info.gs" target="_blank" rel="noopener noreferrer">siheung.go.kr/car/inst/rsdnt_rept_info.gs</a></li>
+        <li><strong>시흥시 「주정차단속 사전알림 서비스」 안내</strong> — 통합 앱 「휘슬」 전환(2026-04-01). <a href="https://www.siheung.go.kr/car/inst/sbas_agre_aply.gs" target="_blank" rel="noopener noreferrer">siheung.go.kr/car/inst/sbas_agre_aply.gs</a></li>
+        <li><strong>시흥시 공식 블로그 「불법 주정차 단속 운영 변경 알림」</strong>(2023-10-04) — 평일·주말 단속시간, 10분 유예, 푸드타임 11:30~13:30. <a href="https://m.blog.naver.com/siheungblog/223227954423" target="_blank" rel="noopener noreferrer">blog.naver.com/siheungblog</a></li>
+        <li><strong>공공데이터포털 「전국무인교통단속카메라표준데이터」(경찰청)</strong> — 데이터 기준일 2026-10-20. 능곡동 소재 9대(파란 핀). 단속구분은 경찰청 원본이 코드표를 공개하지 않아 코드값을 그대로 표기합니다. <a href="https://www.data.go.kr/data/15028200/standard.do" target="_blank" rel="noopener noreferrer">data.go.kr/data/15028200</a></li>
+      </ul>
+      <div class="src-note">
+        <b>좌표 확인:</b> 능곡동 6곳 좌표는 카카오맵 지오코딩으로 지번을 역확인해 모두 능곡동임을 확인했습니다. 공공데이터포털 파일(2026-09-28)에는 능곡동 2곳만 실려 있고, 시흥시 지도에는 추가 4곳이 더 등재되어 있어 함께 담았습니다. 추가 4곳은 시흥시 지도에 설치년월·카메라 대수가 공개되어 있지 않아 ‘미공개’로 표시했습니다.<br>
+        <b>안내:</b> 이 지도는 공개된 공공데이터를 정리한 참고 자료입니다. 실제 단속 구역·시간·기준은 현장 표지판과 시흥시 공고가 우선합니다.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>© 2026 시흥 뭉이네 라운지 · 능곡동 주정차 CCTV 지도 (공공데이터 정리)</p>
+      <p><a href="index.html">← 시흥 뭉이네 라운지 홈으로</a></p>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript-note">지도와 표는 자바스크립트를 켜면 볼 수 있어요.</p></noscript>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var ITEMS = [{"kind":"parking","area":"neunggok","dong":"능곡동","name":"능곡 국민은행앞","road":"경기도 시흥시 장현능곡로 178","jibun":"경기도 시흥시 능곡동 719","install":"2007","cams":"4","dir":"360도","purpose":"불법 주정차 단속","lat":37.36963509,"lng":126.810225,"src":"dataportal","srcCode":"연번 39","cityCode":"P040"},{"kind":"parking","area":"neunggok","dong":"능곡동","name":"능곡 베스트프라자앞","road":"경기도 시흥시 승지로 49","jibun":"경기도 시흥시 능곡동 724","install":"2012","cams":"4","dir":"360도","purpose":"불법 주정차 단속","lat":37.36831468,"lng":126.8097554,"src":"dataportal","srcCode":"연번 40","cityCode":"P041"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"장곡 숲속마을삼거리","road":"경기도 시흥시 장곡로53번길 11","jibun":"경기도 시흥시 장곡동 810-1","install":"2014","cams":"4","dir":"360도","purpose":"불법 주정차 단속","lat":37.37826885,"lng":126.7825908,"src":"dataportal","srcCode":"연번 44","cityCode":"P045"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"장곡 대우3차아파트앞","road":"경기도 시흥시 진말로9번길 2","jibun":"경기도 시흥시 장곡동 820-5","install":"2016","cams":"4","dir":"360도","purpose":"불법 주정차 단속","lat":37.37821266,"lng":126.785641,"src":"dataportal","srcCode":"연번 45","cityCode":"P046"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)장곡초교 사거리","road":"경기도 시흥시 장곡로70번길 12","jibun":"경기도 시흥시 장곡동 848","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.38069465,"lng":126.7810448,"src":"dataportal","srcCode":"연번 113","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)시립장곡 어린이집 앞","road":"경기도 시흥시 장곡로70번길 11-8","jibun":"경기도 시흥시 장곡동 845","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.3807505,"lng":126.7798315,"src":"dataportal","srcCode":"연번 114","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)매꼴공원 앞","road":"경기도 시흥시 장곡로 54번길","jibun":"경기도 시흥시 장곡동 778-24","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.38179234,"lng":126.7802092,"src":"dataportal","srcCode":"연번 115","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)장곡고교 앞 사거리","road":"경기도 시흥시 장곡로70번길 8","jibun":"경기도 시흥시 장곡동 833","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.38066719,"lng":126.7811794,"src":"dataportal","srcCode":"연번 116","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)숲속마을 후문","road":"경기도 시흥시 장곡로 71","jibun":"경기도 시흥시 장곡동 833","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.37941945,"lng":126.7809205,"src":"dataportal","srcCode":"연번 117","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)숲속마을 216동 앞","road":"경기도 시흥시 장곡로 71","jibun":"경기도 시흥시 장곡동 833","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.37953196,"lng":126.7827081,"src":"dataportal","srcCode":"연번 118","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)응곡중교 앞","road":"경기도 시흥시 장곡로54번길 14","jibun":"경기도 시흥시 장곡동 406-3","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.38050482,"lng":126.7827355,"src":"dataportal","srcCode":"연번 119","cityCode":null},{"kind":"parking","area":"nearby","dong":"장곡동","name":"(스마트횡단보도)우주 어린이집 앞","road":"경기도 시흥시 장곡로54번길 27","jibun":"","install":"2020","cams":"1","dir":"360도","purpose":"어린이보호구역 내 실종자 확인 및 범죄예방+불법 주정차 단속","lat":37.38178234,"lng":126.7827155,"src":"dataportal","srcCode":"연번 120","cityCode":null},{"kind":"parking","area":"nearby","dong":"하중동","name":"하중초등학교","road":"경기도 시흥시 하중로221번길5-1","jibun":"경기도 시흥시 하중동 864-4","install":"2021","cams":"3","dir":"360도","purpose":"어린이보호구역 불법 주정차 단속","lat":37.3923823,"lng":126.8066135,"src":"dataportal","srcCode":"연번 132","cityCode":"P133"},{"kind":"parking","area":"nearby","dong":"장현동","name":"장현초등학교 사거리","road":"경기도 시흥시 장현동 538-1","jibun":"경기도 시흥시 장현동 538-1","install":"2024","cams":"5","dir":"360도","purpose":"불법 주정차 단속","lat":37.38104822,"lng":126.7988669,"src":"dataportal","srcCode":"연번 162","cityCode":"P165"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"장곡에듀타워 앞","road":"경기도 시흥시 진말1로 8","jibun":"경기도 시흥시 진말1로 8","install":"","cams":"","dir":"","purpose":"","lat":37.37860612,"lng":126.7896197,"src":"citymap","srcCode":"P166","cityCode":"P166"},{"kind":"parking","area":"neunggok","dong":"능곡동","name":"장현LH4단지 402동 앞","road":"경기도 시흥시 능곡동 892","jibun":"경기도 시흥시 능곡동 892","install":"","cams":"","dir":"","purpose":"","lat":37.36965683,"lng":126.8035267,"src":"citymap","srcCode":"P167","cityCode":"P167"},{"kind":"parking","area":"nearby","dong":"장현동","name":"가온중학교 정문 앞","road":"경기도 시흥시 장현서3길 14-1","jibun":"경기도 시흥시 장현서3길 14-1","install":"","cams":"","dir":"","purpose":"","lat":37.37329859,"lng":126.7961466,"src":"citymap","srcCode":"P168","cityCode":"P168"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"응곡중학교 사거리","road":"경기도 시흥시 장곡동 876","jibun":"경기도 시흥시 장곡동 876","install":"","cams":"","dir":"","purpose":"","lat":37.37999137,"lng":126.7838155,"src":"citymap","srcCode":"P171","cityCode":"P171"},{"kind":"parking","area":"nearby","dong":"군자동","name":"장현 퍼스트베뉴 702동 앞","road":"경기도 시흥시 군자동 248","jibun":"경기도 시흥시 군자동 248","install":"","cams":"","dir":"","purpose":"","lat":37.36552308,"lng":126.802075,"src":"citymap","srcCode":"P175","cityCode":"P175"},{"kind":"parking","area":"nearby","dong":"장현동","name":"가온초교 앞","road":"경기도 시흥시 장현동 596","jibun":"경기도 시흥시 장현동 596","install":"","cams":"","dir":"","purpose":"","lat":37.37280822,"lng":126.7943355,"src":"citymap","srcCode":"P176","cityCode":"P176"},{"kind":"parking","area":"neunggok","dong":"능곡동","name":"능곡 2단지리슈빌더스테이 정문","road":"경기도 시흥시 능곡동 850","jibun":"경기도 시흥시 능곡동 850","install":"","cams":"","dir":"","purpose":"","lat":37.37270908,"lng":126.8101179,"src":"citymap","srcCode":"P178","cityCode":"P178"},{"kind":"parking","area":"neunggok","dong":"능곡동","name":"능곡 트리플포레A 301동 앞","road":"경기도 시흥시 능곡동 877","jibun":"경기도 시흥시 능곡동 877","install":"","cams":"","dir":"","purpose":"","lat":37.37299836,"lng":126.8046112,"src":"citymap","srcCode":"P179","cityCode":"P179"},{"kind":"parking","area":"neunggok","dong":"능곡동","name":"능곡 센트럴프라자 사거리","road":"경기도 시흥시 능곡번영길 16","jibun":"경기도 시흥시 능곡번영길 16","install":"","cams":"","dir":"","purpose":"","lat":37.36897259,"lng":126.8074019,"src":"citymap","srcCode":"P180","cityCode":"P180"},{"kind":"parking","area":"nearby","dong":"군자동","name":"한여울초교 병설유치원 앞","road":"경기도 시흥시 군자동 830","jibun":"경기도 시흥시 군자동 830","install":"","cams":"","dir":"","purpose":"","lat":37.36503503,"lng":126.8045771,"src":"citymap","srcCode":"P181","cityCode":"P181"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"장곡 유승한내들 1601동","road":"경기도 시흥시 장곡동 941","jibun":"경기도 시흥시 장곡동 941","install":"","cams":"","dir":"","purpose":"","lat":37.3771511855142,"lng":126.790018816546,"src":"citymap","srcCode":"P188","cityCode":"P188"},{"kind":"parking","area":"nearby","dong":"장곡동","name":"장곡중학교 사거리","road":"경기도 시흥시 장현장곡로 2","jibun":"경기도 시흥시 장현장곡로 2","install":"","cams":"","dir":"","purpose":"","lat":37.3790667737295,"lng":126.78910369633,"src":"citymap","srcCode":"P189","cityCode":"P189"},{"kind":"parking","area":"nearby","dong":"장현동","name":"시흥시청역","road":"경기도 시흥시 장현동 711","jibun":"경기도 시흥시 장현동 711","install":"","cams":"","dir":"","purpose":"","lat":37.3825602388412,"lng":126.805781246228,"src":"citymap","srcCode":"P190","cityCode":"P190"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"(노인종합복지관→능곡지하차도)","road":"능곡중앙로","jibun":"경기도 시흥시 능곡동 488","install":"2020","cams":"","dir":"","purpose":"능곡중앙로","lat":37.3735581,"lng":126.8129731,"src":"std","srcCode":"G6528","se":"2","limit":"30","mgrno":"G6528","prt":"2","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"능곡초교 정문 앞 어린이보호구역(노인종합복지관→신안인스빌아파트)","road":"능곡중앙로","jibun":"경기도 시흥시 능곡동 784","install":"2020","cams":"","dir":"","purpose":"능곡중앙로","lat":37.3657536,"lng":126.8116394,"src":"std","srcCode":"G4661","se":"2","limit":"30","mgrno":"G4661","prt":"2","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"모아유치원 앞 어린이보호구역(승지초교)(자연앤아파트4단지→승지초교)","road":"승지로","jibun":"경기도 시흥시 능곡동 546","install":"2024","cams":"","dir":"","purpose":"승지로","lat":37.3728671,"lng":126.8113961,"src":"std","srcCode":"J2783","se":"2","limit":"30","mgrno":"J2783","prt":"2","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"모아유치원 앞 어린이보호구역(능곡고교→휴먼시아2단지)","road":"승지로","jibun":"경기도 시흥시 능곡동 546","install":"2022","cams":"","dir":"","purpose":"승지로","lat":37.3729584,"lng":126.8114023,"src":"std","srcCode":"H5714","se":"2","limit":"30","mgrno":"H5714","prt":"2","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"시흥장현제일풍경채센텀아파트 앞 사거리(시흥경찰서→시흥능곡역)","road":"장현능곡로","jibun":"경기도 시흥시 능곡동 881","install":"2022","cams":"","dir":"","purpose":"장현능곡로","lat":37.3708116,"lng":126.8041275,"src":"std","srcCode":"H4165","se":"2","limit":"50","mgrno":"H4165","prt":"99","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"시흥능곡자연엔4단지 407동 앞 사거리(능곡파출소→시흥능곡역)","road":"장현능곡로","jibun":"경기도 시흥시 능곡동 555","install":"2025","cams":"","dir":"","purpose":"장현능곡로","lat":37.3696851,"lng":126.8107621,"src":"std","srcCode":"J6871","se":"2","limit":"50","mgrno":"J6871","prt":"99","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"장현지하차도 출구(시흥시청역→시흥능곡역)","road":"시흥대로","jibun":"경기도 시흥시 능곡동 851","install":"2023","cams":"","dir":"","purpose":"시흥대로","lat":37.3737646,"lng":126.8086966,"src":"std","srcCode":"J1532","se":"1","limit":"50","mgrno":"J1532","prt":"99","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"장현지하차도 입구(시흥능곡역→시흥시청역)","road":"시흥대로","jibun":"경기도 시흥시 능곡동 851","install":"2023","cams":"","dir":"","purpose":"시흥대로","lat":37.3737771,"lng":126.8087907,"src":"std","srcCode":"J1533","se":"1","limit":"50","mgrno":"J1533","prt":"99","ref":"2026-10-20"},{"kind":"traffic","area":"neunggok","dong":"능곡동","name":"제일풍경채 506동앞 사거리","road":"장현능곡로","jibun":"경기도 시흥시 능곡동 881","install":"2022","cams":"","dir":"","purpose":"장현능곡로","lat":37.3707399,"lng":126.8060419,"src":"std","srcCode":"H6658","se":"2","limit":"50","mgrno":"H6658","prt":"99","ref":"2026-10-20"}];
+    var SOURCE_LABEL = {
+      dataportal: "공공데이터포털 (기준일 2026-09-28)",
+      citymap: "시흥시 주정차 종합 지도서비스 (2026-12-29 조회)",
+      std: "경찰청 전국무인교통단속카메라표준데이터 (2026-10-20)"
+    };
+    var state = { neunggok: true, nearby: false, traffic: false };
+    var layerOf = function (it) { return it.kind === "traffic" ? "traffic" : it.area; };
+    var CAT_LABEL = {
+      neunggok: "능곡동 고정형 주정차 CCTV",
+      nearby: "인접 동네 고정형 주정차 CCTV",
+      traffic: "신호·과속 무인교통단속카메라 · 능곡동"
+    };
+    function clsOf(layer) { return layer === "traffic" ? "blue" : layer === "nearby" ? "orange" : "red"; }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    ITEMS.forEach(function (it, idx) { it.id = idx; it.layer = layerOf(it); });
+
+    // ---------- Map ----------
+    var map = L.map("map", { scrollWheelZoom: false, zoomControl: true }).setView([37.3700, 126.8075], 15);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    L.control.scale({ imperial: false }).addTo(map);
+
+    var groups = {
+      neunggok: L.layerGroup(),
+      nearby: L.layerGroup(),
+      traffic: L.layerGroup()
+    };
+    var markers = {};
+
+    function iconFor(layer) {
+      var cls = clsOf(layer);
+      var glyph = layer === "traffic" ? "🚦" : "📷";
+      return L.divIcon({
+        className: "pin-wrap",
+        html: '<div class="pin pin--' + cls + '">' + glyph + "</div>",
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    function popupHtml(it) {
+      var cls = clsOf(it.layer);
+      var rows = [];
+      if (it.kind === "parking") {
+        rows.push(["도로명", it.road]);
+        if (it.jibun && it.jibun !== it.road) rows.push(["지번", it.jibun]);
+        rows.push(["설치년월", it.install ? it.install + "년" : "미공개"]);
+        rows.push(["카메라", it.cams ? it.cams + "대" + (it.dir ? " · " + it.dir : "") : "미공개"]);
+        if (it.purpose) rows.push(["설치목적", it.purpose]);
+        rows.push(["출처", SOURCE_LABEL[it.src] + (it.srcCode ? " · " + it.srcCode : "")]);
+      } else {
+        rows.push(["도로", it.road]);
+        rows.push(["지번", it.jibun]);
+        rows.push(["제한속도", it.limit ? it.limit + " km/h" : "—"]);
+        rows.push(["설치연도", it.install ? it.install + "년" : "—"]);
+        rows.push(["단속구분", "코드 " + it.se + " (경찰청 원본 코드값)"]);
+        rows.push(["관리번호", it.mgrno]);
+        rows.push(["출처", SOURCE_LABEL[it.src]]);
+      }
+      var dl = rows.map(function (r) {
+        return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>";
+      }).join("");
+      var kakaoMap = "https://map.kakao.com/link/map/" + encodeURIComponent(it.name) + "," + it.lat + "," + it.lng;
+      var kakaoTo = "https://map.kakao.com/link/to/" + encodeURIComponent(it.name) + "," + it.lat + "," + it.lng;
+      var naverQ = it.name + " " + (it.road || it.jibun || "시흥시");
+      var naver = "https://map.naver.com/p/search/" + encodeURIComponent(naverQ);
+      var catText = it.kind === "traffic" ? "🔵 " + CAT_LABEL.traffic : (it.area === "neunggok" ? "🔴 " + CAT_LABEL.neunggok : "🟠 인접 동네(" + it.dong + ") 고정형 주정차 CCTV");
+      return '<div class="pop">' +
+        '<span class="pop__cat pop__cat--' + cls + '">' + esc(catText) + "</span>" +
+        "<h3>" + esc(it.name) + "</h3>" +
+        "<dl>" + dl + "</dl>" +
+        '<div class="pop__links">' +
+        '<a href="' + kakaoMap + '" target="_blank" rel="noopener noreferrer">카카오맵 보기</a>' +
+        '<a href="' + kakaoTo + '" target="_blank" rel="noopener noreferrer">카카오 길찾기</a>' +
+        '<a href="' + naver + '" target="_blank" rel="noopener noreferrer">네이버지도</a>' +
+        "</div></div>";
+    }
+
+    ITEMS.forEach(function (it) {
+      var m = L.marker([it.lat, it.lng], { icon: iconFor(it.layer), title: it.name, alt: it.name });
+      m.bindPopup(popupHtml(it), { maxWidth: 300, minWidth: 230, autoPanPadding: [18, 18] });
+      m.on("click", function () { highlightRow(it.id); });
+      markers[it.id] = m;
+      groups[it.layer].addLayer(m);
+    });
+
+    function activeItems() {
+      return ITEMS.filter(function (it) { return state[it.layer]; });
+    }
+    function fitActive() {
+      var pts = activeItems().map(function (it) { return [it.lat, it.lng]; });
+      if (!pts.length) return;
+      var b = L.latLngBounds(pts);
+      map.fitBounds(b, { padding: [34, 34], maxZoom: 16 });
+    }
+
+    // ---------- Chips / layers ----------
+    var chipBtns = Array.prototype.slice.call(document.querySelectorAll(".chip[data-layer]"));
+    function setLayer(layer, on) {
+      state[layer] = !!on;
+      chipBtns.forEach(function (b) {
+        if (b.getAttribute("data-layer") === layer) {
+          b.classList.toggle("is-on", state[layer]);
+          b.setAttribute("aria-pressed", state[layer] ? "true" : "false");
+        }
+      });
+      if (state[layer]) {
+        if (!map.hasLayer(groups[layer])) groups[layer].addTo(map);
+      } else {
+        if (map.hasLayer(groups[layer])) map.removeLayer(groups[layer]);
+        markers && Object.keys(markers).forEach(function (k) {
+          var it = ITEMS[k];
+          if (it.layer === layer && markers[k].isPopupOpen()) markers[k].closePopup();
+        });
+      }
+      renderTable();
+      fitActive();
+    }
+    chipBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var layer = b.getAttribute("data-layer");
+        setLayer(layer, !state[layer]);
+      });
+    });
+
+    // ---------- Table ----------
+    var rowsEl = document.getElementById("rows");
+    var countEl = document.getElementById("rowCount");
+    function badgeHtml(it) {
+      if (it.layer === "traffic") return '<span class="badge badge--blue">🔵 신호·과속</span>';
+      if (it.layer === "nearby") return '<span class="badge badge--orange">🟠 ' + esc(it.dong) + "</span>";
+      return '<span class="badge badge--red">🔴 능곡동</span>';
+    }
+    function renderTable() {
+      var list = activeItems();
+      countEl.textContent = list.length + "곳";
+      if (!list.length) {
+        rowsEl.innerHTML = '<tr class="empty-row"><td colspan="6">표시할 지점이 없어요. 위 버튼에서 항목을 켜 보세요.</td></tr>';
+        return;
+      }
+      rowsEl.innerHTML = list.map(function (it) {
+        var install = it.install ? (it.kind === "traffic" ? it.install + "년" : it.install + "년") : "—";
+        var camCell = it.kind === "traffic"
+          ? (it.limit ? "제한 " + esc(it.limit) + " km/h" : "—")
+          : (it.cams ? esc(it.cams) + "대" : "—");
+        var noteCell = it.kind === "traffic"
+          ? "코드 " + esc(it.se)
+          : (it.dir ? esc(it.dir) + (it.purpose && it.purpose.indexOf("어린이보호구역") !== -1 ? " · 어린이보호구역" : "") : "—");
+        var jibun = (it.jibun && it.jibun !== it.road) ? "<small>" + esc(it.jibun) + "</small>" : "";
+        var road = it.kind === "traffic" ? (it.road || it.jibun) : it.road;
+        var jib = it.kind === "traffic" ? "<small>" + esc(it.jibun) + "</small>" : jibun;
+        return '<tr tabindex="0" role="button" data-id="' + it.id + '" aria-label="' + esc(it.name + " 위치 보기") + '">' +
+          "<td>" + badgeHtml(it) + "</td>" +
+          '<td class="name">' + esc(it.name) + "</td>" +
+          '<td class="addr">' + esc(road) + jib + "</td>" +
+          "<td>" + esc(install) + "</td>" +
+          "<td>" + camCell + "</td>" +
+          "<td>" + noteCell + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+    function highlightRow(id) {
+      Array.prototype.forEach.call(rowsEl.querySelectorAll("tr"), function (tr) {
+        tr.classList.toggle("is-active", tr.getAttribute("data-id") === String(id));
+      });
+    }
+    function focusItem(it) {
+      if (!state[it.layer]) setLayer(it.layer, true);
+      var m = markers[it.id];
+      if (!m) return;
+      var card = document.getElementById("mapCard");
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      map.flyTo([it.lat, it.lng], 17, { duration: 0.55 });
+      m.openPopup();
+      highlightRow(it.id);
+    }
+    rowsEl.addEventListener("click", function (e) {
+      var tr = e.target.closest ? e.target.closest("tr[data-id]") : null;
+      if (!tr) return;
+      focusItem(ITEMS[Number(tr.getAttribute("data-id"))]);
+    });
+    rowsEl.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var tr = e.target.closest ? e.target.closest("tr[data-id]") : null;
+      if (!tr) return;
+      e.preventDefault();
+      focusItem(ITEMS[Number(tr.getAttribute("data-id"))]);
+    });
+
+    // ---------- Init ----------
+    groups.neunggok.addTo(map);
+    renderTable();
+    fitActive();
+    window.addEventListener("resize", function () { map.invalidateSize(); }, { passive: true });
+    setTimeout(function () { map.invalidateSize(); }, 250);
+  })();
+  </script>
+</body>
+</html>
