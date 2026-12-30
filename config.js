@@ -13,7 +13,7 @@ window.PPUKKU_CONFIG = {
   },
 
   links: {
-    youtubeChannel: "https://www.youtube.com/@이동현-v4y/shorts",
+    youtubeChannel: "https://www.youtube.com/channel/UCSE9wcmRwqWPL8ZUCIkg80w/shorts",
     youtubeMoongiPlaylist: "https://www.youtube.com/playlist?list=PLZWrK6kxpkwY",
     // 우리동네 댕냥자랑 (반려동물 자랑방) 공개 주소 — 상단 메뉴·히어로·스포트라이트·푸터·앱 소개가 모두 이 주소로 연결됩니다.
     petTown: "https://pet-town-server.onrender.com",
