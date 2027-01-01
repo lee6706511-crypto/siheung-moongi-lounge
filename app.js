@@ -18,38 +18,22 @@
     query: "",
     moneyOn: true,
     archiveOpen: false,
-    boardPosts: []
+    boardPosts: [],
+    inquirySubject: ""
   };
 
   var els = {};
   var lastFocused = null;
   var toastTimer = null;
 
-  /* 맛집·미용실 Top7 — 1~3위는 디자인 예시, 4~7위는 입점 대기 자리 */
-  var TOP7 = {
-    food: {
-      key: "food",
-      title: "맛집 Top7",
-      sub: "시흥 사람들이 자주 찾는 인기 맛집",
-      unit: "맛집",
-      rows: [
-        { name: "○○식당", meta: "능곡동 · 한식 · 제육볶음이 인기" },
-        { name: "○○갈비", meta: "정왕동 · 고기 · 숯불 돼지갈비" },
-        { name: "○○칼국수", meta: "배곧동 · 칼국수 · 손칼국수·보쌈" }
-      ]
-    },
-    hair: {
-      key: "hair",
-      title: "미용실 Top7",
-      sub: "동네에서 소문난 미용실, 가격·후기까지",
-      unit: "미용실",
-      rows: [
-        { name: "○○미용실", meta: "능곡동 · 커트·펌 · 예약제 1인 살롱" },
-        { name: "○○헤어", meta: "정왕동 · 염색 · 컬러·탈색 전문" },
-        { name: "○○헤어살롱", meta: "배곧동 · 네일·펌 · 예약 가능한 동네 샵" }
-      ]
-    }
-  };
+  /* 맛집·미용실 Top17 — data.js 의 window.PPUKKU_TOP17
+     · 2027.01.01 네이버 플레이스 방문자 리뷰 수 기준 검증 데이터 (예시 업체명 없음)
+     · top7[0..6] = 1~7위 카드, more[0..9] = 8~17위 상호·업종만 보여 주는 간단 목록 */
+  var TOP17 = window.PPUKKU_TOP17 || {};
+  var TOP7 = {};
+  ["food", "hair"].forEach(function (k) {
+    if (TOP17[k]) TOP7[k] = TOP17[k];
+  });
 
   function $(sel, root) {
     return (root || document).querySelector(sel);
@@ -702,92 +686,454 @@
     openPanelHTML(tpl.innerHTML);
   }
 
-  function renderTop7(key) {
-    var t = TOP7[key];
-    if (!t) return;
-    var rows = "";
-    for (var i = 0; i < 7; i++) {
-      var r = t.rows[i];
-      var empty = !r;
-      var name = empty ? "입점 대기 중" : r.name;
-      var meta = empty ? "이 자리는 아직 비어 있어요 — 입점 문의를 기다리고 있어요" : r.meta;
-      rows +=
-        '<li class="t7-row' +
-        (empty ? " is-empty" : "") +
-        '">' +
-        '<span class="rank r' +
-        (i + 1) +
-        '">' +
-        (i + 1) +
-        "</span>" +
-        '<div class="rank-body">' +
-        '<div class="rank-name">' +
-        esc(name) +
-        (empty ? "" : " <em>(예시)</em>") +
-        "</div>" +
-        '<div class="rank-meta">' +
-        esc(meta) +
-        "</div>" +
-        "</div>" +
-        "</li>";
+  /* ---------------- 단골 하트 ♥ (Abacus 공개 카운터) ----------------
+     · 네임스페이스 siheung-moongi-lounge-like — 방문자 수(siheung-moongi-lounge) 키와 완전히 분리
+     · /get/ 로 읽기만 하고, 하트를 누를 때만 /hit/ (한 사람당 1번 · localStorage 기록)
+     · 미리보기(localhost · file:// · ?nocount=1)에서는 /hit/ 을 부르지 않아 숫자가 오르지 않음
+     · Abacus 에 못 닿으면 숫자만 조용히 감추고, 누른 하트는 이 기기에만 남겨 둠 */
+  var LIKE_NS = "siheung-moongi-lounge-like";
+  var LIKE_BASE = "https://abacus.jasoncameron.dev";
+  var likeHost = location.hostname || "";
+  var likeIsLocal =
+    location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(likeHost) ||
+    /^192\.168\./.test(likeHost) ||
+    /^10\./.test(likeHost) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(likeHost);
+  var likeNoCount = /[?&]nocount=1(?:&|$)/.test(location.search);
+  var likeCanCount = !likeIsLocal && !likeNoCount;
+  var likeStore = {};
+  var likeQueue = [];
+  var likePumping = false;
+
+  function likeUrl(kind, key) {
+    return LIKE_BASE + "/" + kind + "/" + LIKE_NS + "/" + encodeURIComponent(key);
+  }
+
+  function likeVotedFlag(key) {
+    try { return localStorage.getItem("moongi-like-" + key) === "1"; } catch (e) { return false; }
+  }
+
+  function likeSetVotedFlag(key) {
+    try { localStorage.setItem("moongi-like-" + key, "1"); } catch (e) { /* 저장소가 막혀 있으면 이번 화면에서만 */ }
+  }
+
+  function likeEntry(key) {
+    if (!likeStore[key]) {
+      likeStore[key] = { count: null, voted: likeVotedFlag(key), loaded: false, busy: false, failed: false };
     }
+    return likeStore[key];
+  }
+
+  function likeEnqueue(key) {
+    var st = likeEntry(key);
+    if (st.loaded || st.busy) return;
+    st.busy = true;
+    likeQueue.push(key);
+    likePump();
+  }
+
+  function likePump() {
+    if (likePumping) return;
+    var key = likeQueue.shift();
+    if (!key) return;
+    likePumping = true;
+    var st = likeEntry(key);
+    fetch(likeUrl("get", key), { method: "GET", mode: "cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" })
+      .then(function (res) {
+        if (res.status === 404) return { value: 0 }; /* 아직 아무도 안 누른 가게 = 0 */
+        if (!res.ok) throw new Error("like get " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && typeof data.value === "number" && isFinite(data.value)) st.count = data.value;
+        st.failed = false;
+      })
+      .catch(function () {
+        st.failed = true;
+      })
+      .then(function () {
+        st.loaded = true;
+        st.busy = false;
+        likePumping = false;
+        likePaint(key);
+        likePump();
+      });
+  }
+
+  function likePaint(key) {
+    var st = likeEntry(key);
+    $$('[data-like-key="' + key + '"]').forEach(function (btn) {
+      btn.classList.toggle("is-on", !!st.voted);
+      btn.setAttribute("aria-pressed", st.voted ? "true" : "false");
+      var num = $("[data-like-count]", btn);
+      if (num) {
+        if (st.count == null) {
+          num.hidden = true;
+        } else {
+          num.hidden = false;
+          num.textContent = st.count.toLocaleString("ko-KR");
+        }
+      }
+    });
+  }
+
+  function shopNameByKey(key) {
+    var f = findShop(key);
+    return f && f.shop ? f.shop.name : "";
+  }
+
+  function likeVote(key) {
+    var st = likeEntry(key);
+    var name = shopNameByKey(key) || "단골";
+    if (st.voted) {
+      showToast("이미 하트를 눌렀어요. 한 사람당 한 번이에요 ♥");
+      return;
+    }
+    st.voted = true;
+    likeSetVotedFlag(key);
+    if (!likeCanCount) {
+      st.count = (st.count || 0) + 1;
+      likePaint(key);
+      showToast(name + " 하트 ♥ — 미리보기 중이라 실제 숫자에는 반영하지 않았어요.");
+      return;
+    }
+    likePaint(key);
+    fetch(likeUrl("hit", key), { method: "GET", mode: "cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", keepalive: true })
+      .then(function (res) {
+        if (!res.ok) throw new Error("like hit " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && typeof data.value === "number" && isFinite(data.value)) st.count = data.value;
+        st.failed = false;
+        likePaint(key);
+        showToast(name + " 하트 ♥ 꾹! 고마워요.");
+      })
+      .catch(function () {
+        st.failed = true;
+        st.count = (st.count || 0) + 1; /* 서버에 못 닿으면 이 기기에서만 보이는 하트로 마무리 */
+        likePaint(key);
+        showToast("하트를 눌렀어요! 지금은 세는 서버에 못 닿아 이 기기에만 남겨 두었어요.");
+      });
+  }
+
+  /* ---------------- Top17 데이터 도우미 ---------------- */
+  function top17Group(key) {
+    return TOP17[key] || null;
+  }
+
+  function findShop(key) {
+    var groups = ["food", "hair"];
+    for (var g = 0; g < groups.length; g++) {
+      var grp = TOP17[groups[g]];
+      if (!grp) continue;
+      var all = (grp.top7 || []).concat(grp.more || []);
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].key === key) return { group: grp, key: groups[g], shop: all[i] };
+      }
+    }
+    return null;
+  }
+
+  function fmtReviews(n) {
+    return typeof n === "number" && isFinite(n) ? n.toLocaleString("ko-KR") : "";
+  }
+
+  function partnerPill(s) {
+    if (!s || !s.partner) return "";
+    return '<span class="t7-partner">제휴 · 혜택' + (s.couponBadge ? " · " + esc(s.couponBadge) : "") + "</span>";
+  }
+
+  /* ---------------- 메인 화면 Top3 (맛집/미용실 카드 안) ---------------- */
+  function renderTop3(groupKey) {
+    var g = TOP17[groupKey];
+    var ol = document.getElementById(groupKey === "food" ? "foodTop3" : "hairTop3");
+    if (!g || !ol) return;
+    var shops = (g.top7 || []).slice(0, 3);
+    ol.innerHTML = shops
+      .map(function (s) {
+        var star = typeof s.rating === "number" ? '<span class="t3-star">★' + s.rating + "</span>" : "";
+        return (
+          '<li class="rank-row t3-row' +
+          (s.partner ? " is-partner" : "") +
+          '">' +
+          '<span class="t3-thumb">' +
+          '<img src="' +
+          esc(s.photo) +
+          '" alt="' +
+          esc(s.name) +
+          " " +
+          esc(s.category) +
+          ' 사진" width="640" height="400" loading="lazy" decoding="async">' +
+          '<span class="t3-rank r' +
+          s.rank +
+          '">' +
+          s.rank +
+          "</span>" +
+          "</span>" +
+          '<div class="rank-body">' +
+          '<div class="rank-name"><span class="t3-name">' +
+          esc(s.name) +
+          "</span></div>" +
+          '<div class="rank-meta t3-meta">' +
+          '<span class="t3-cat">' +
+          esc(s.category) +
+          "</span>" +
+          '<span class="t3-rev">리뷰 ' +
+          fmtReviews(s.reviews) +
+          "</span>" +
+          star +
+          "</div>" +
+          (s.partner ? '<div class="t3-partner-row" title="제휴 · 혜택 업체">' + partnerPill(s) + "</div>" : "") +
+          "</div>" +
+          '<button class="like-btn like-btn--sm" type="button" data-like-key="' +
+          esc(s.key) +
+          '" aria-pressed="false" aria-label="' +
+          esc(s.name) +
+          ' 단골 하트 누르기" title="단골 하트 ♥">' +
+          '<span class="like-heart" aria-hidden="true">♥</span><span class="like-count" data-like-count hidden>0</span>' +
+          "</button>" +
+          '<button class="edit-btn" type="button" data-shop-edit="' +
+          esc(s.key) +
+          '" aria-label="' +
+          esc(s.name) +
+          ' 사장님 정보 수정 · 대표 사진 등록 문의" title="사장님이세요? 정보 수정 · 사진 등록">✎</button>' +
+          "</li>"
+        );
+      })
+      .join("");
+
+    shops.forEach(function (s) {
+      likeEnqueue(s.key);
+      likePaint(s.key);
+    });
+  }
+
+  /* ---------------- Top7 패널 (1~7위 카드 + 8~17위 상호·업종 목록) ---------------- */
+  function renderTop7(key) {
+    var g = TOP17[key];
+    if (!g) return;
+    var unit = g.unit || (key === "hair" ? "미용실" : "맛집");
+
+    var top = (g.top7 || [])
+      .map(function (s) {
+        var star = typeof s.rating === "number" ? '<span class="t7-stat t7-stat--star">★ ' + s.rating + "</span>" : "";
+        var maps = "";
+        if (s.kakaoMap) {
+          maps +=
+            '<a class="t7-map t7-map--kakao" href="' +
+            esc(s.kakaoMap) +
+            '" target="_blank" rel="noopener noreferrer">카카오맵 길찾기 ↗</a>';
+        }
+        if (s.naverMap) {
+          maps +=
+            '<a class="t7-map t7-map--naver" href="' +
+            esc(s.naverMap) +
+            '" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a>';
+        }
+        var phone = s.phone
+          ? '<span class="t7-line">☎ <a href="tel:' +
+            esc(String(s.phone).replace(/[^0-9+]/g, "")) +
+            '">' +
+            esc(s.phone) +
+            "</a></span>"
+          : "";
+        return (
+          '<li class="t7-card' +
+          (s.partner ? " is-partner" : "") +
+          '">' +
+          '<span class="t7-card__photo">' +
+          '<img src="' +
+          esc(s.photo) +
+          '" alt="' +
+          esc(s.name) +
+          " " +
+          esc(s.category) +
+          ' 사진" width="640" height="400" loading="lazy" decoding="async">' +
+          '<span class="t7-card__rank r' +
+          s.rank +
+          '">' +
+          s.rank +
+          "위</span>" +
+          partnerPill(s) +
+          "</span>" +
+          '<div class="t7-card__body">' +
+          '<div class="t7-card__title"><h3>' +
+          esc(s.name) +
+          '</h3><span class="t7-card__cat">' +
+          esc(s.category) +
+          "</span></div>" +
+          '<div class="t7-card__stats">' +
+          '<span class="t7-stat t7-stat--town">' +
+          esc(s.neighborhood) +
+          "</span>" +
+          '<span class="t7-stat t7-stat--rev">리뷰 ' +
+          fmtReviews(s.reviews) +
+          "</span>" +
+          star +
+          "</div>" +
+          '<div class="t7-card__lines">' +
+          (s.hours ? '<span class="t7-line">🕒 ' + esc(s.hours) + "</span>" : "") +
+          phone +
+          "</div>" +
+          '<div class="t7-card__actions">' +
+          maps +
+          '<button class="like-btn" type="button" data-like-key="' +
+          esc(s.key) +
+          '" aria-pressed="false" aria-label="' +
+          esc(s.name) +
+          ' 단골 하트 누르기"><span class="like-heart" aria-hidden="true">♥</span><span class="t7-like-label">단골</span><span class="like-count" data-like-count hidden>0</span></button>' +
+          "</div>" +
+          '<button class="t7-edit" type="button" data-shop-edit="' +
+          esc(s.key) +
+          '">✎ 사장님 정보 수정 · 사진 등록</button>' +
+          "</div>" +
+          "</li>"
+        );
+      })
+      .join("");
+
+    var more = (g.more || [])
+      .map(function (s) {
+        var map = s.naverMap
+          ? '<a class="t7-more__map" href="' +
+            esc(s.naverMap) +
+            '" target="_blank" rel="noopener noreferrer" aria-label="' +
+            esc(s.name) +
+            ' 네이버 지도로 보기" title="네이버 지도로 보기">📍</a>'
+          : "";
+        return (
+          '<li class="t7-more__row' +
+          (s.partner ? " is-partner" : "") +
+          '">' +
+          '<span class="t7-more__rank">' +
+          s.rank +
+          "</span>" +
+          '<span class="t7-more__name">' +
+          esc(s.name) +
+          "</span>" +
+          partnerPill(s) +
+          '<span class="t7-more__cat">' +
+          esc(s.category) +
+          "</span>" +
+          map +
+          "</li>"
+        );
+      })
+      .join("");
 
     var html =
       '<div class="panel panel--top7 panel--' +
       esc(key) +
       '">' +
       '<div class="panel__head">' +
-      '<span class="panel__badge">예시 순위 · 입점 대기</span>' +
+      '<span class="panel__badge">장현·능곡 생활권 · 2027.01.01 기준</span>' +
       '<h2 id="panelTitle">' +
-      esc(t.title) +
+      esc(g.title) +
       "</h2>" +
       "<p>" +
-      esc(t.sub) +
-      " — 지금은 7자리 모두 예시예요. 실제 입점 업체가 들어오면 이 목록이 채워집니다.</p>" +
+      esc(g.subtitle) +
+      " — 사진·영업시간·전화는 공개 정보를 참고해 정리했어요.</p>" +
       "</div>" +
-      '<ol class="t7-list" aria-label="' +
-      esc(t.title) +
-      ' 1~7위">' +
-      rows +
+      '<section class="t7-sec" aria-label="1~7위 자세히 보기">' +
+      '<h3 class="t7-sec__head"><b>1~7위</b> 사진·정보 자세히 보기</h3>' +
+      '<ol class="t7-cards">' +
+      top +
       "</ol>" +
-      '<p class="panel__note">○○ 업체명은 디자인 예시이며 실제 가게가 아니에요. 순위는 입점·이용 현황에 따라 바뀔 수 있어요.</p>' +
+      "</section>" +
+      '<section class="t7-sec" aria-label="8~17위 상호와 업종">' +
+      '<h3 class="t7-sec__head"><b>8~17위</b> 상호·업종만 더 보기 · 10곳</h3>' +
+      '<ol class="t7-more">' +
+      more +
+      "</ol>" +
+      '<button class="t7-owner-bar" type="button" data-owner-edit="' +
+      esc(key) +
+      '">🏪 여기 내 가게가 있나요? 사장님 정보 수정 · 대표 사진 등록 문의 →</button>' +
+      "</section>" +
+      '<p class="panel__note">사진은 공개 지도 등록 이미지 참고용이며, 사장님 요청 시 대표 사진으로 즉시 교체·내림 처리됩니다.</p>' +
       '<div class="panel__actions">' +
       '<button class="btn btn--primary" type="button" data-inquiry data-type="' +
-      esc(t.unit) +
-      '">입점 신청하기</button>' +
+      esc(unit) +
+      '">입점·광고 문의하기</button>' +
       '<button class="btn btn--ghost" type="button" data-panel-close>닫기</button>' +
       "</div>" +
       "</div>";
 
     openPanelHTML(html);
+    (g.top7 || []).forEach(function (s) {
+      likeEnqueue(s.key);
+      likePaint(s.key);
+    });
   }
 
-  function renderInquiry(presetType) {
+  /* 사장님 「내 가게 정보 수정 / 사진 등록」 → 광고·입점 문의 창을 그 가게 정보로 미리 채움 */
+  function ownerPreset(kind, shopKey) {
+    var found = shopKey ? findShop(shopKey) : null;
+    var group = found ? found.group : top17Group(kind);
+    var unit = group && group.unit ? group.unit : kind === "hair" ? "미용실" : "맛집";
+    var subject = "정보 수정 / 대표 사진 등록 문의";
+    if (found && found.shop) {
+      var s = found.shop;
+      return {
+        type: unit,
+        shop: s.name,
+        town: s.neighborhood,
+        subject: subject,
+        context:
+          "「" + s.name + "」 사장님 정보 수정 · 대표 사진 등록 문의로 미리 채워 두었어요. 필요한 부분만 고쳐서 보내 주세요.",
+        message:
+          "안녕하세요, 「" + s.name + "」 사장님입니다.\n" + subject + "드립니다.\n· 수정할 내용: \n· 등록할 대표 사진: "
+      };
+    }
+    return {
+      type: unit,
+      subject: subject,
+      context: "사장님이세요? 가게 이름·동네를 적고 " + subject + "를 보내 주시면 확인 후 바로 고쳐 드려요.",
+      message: subject + "드립니다.\n· 수정할 내용: \n· 등록할 대표 사진: "
+    };
+  }
+
+  function renderInquiry(preset) {
     var tpl = document.getElementById("tpl-inquiry");
     if (!tpl) return;
     openPanelHTML(tpl.innerHTML);
 
-    if (presetType) {
+    var p = typeof preset === "string" ? { type: preset } : preset || {};
+    state.inquirySubject = p.subject || "";
+
+    if (p.type) {
       var sel = document.getElementById("inqType");
       if (sel) {
         for (var i = 0; i < sel.options.length; i++) {
-          if (sel.options[i].value === presetType) {
+          if (sel.options[i].value === p.type) {
             sel.selectedIndex = i;
             break;
           }
         }
       }
     }
+    var shopEl = document.getElementById("inqShop");
+    if (shopEl && p.shop) shopEl.value = p.shop;
+    var townEl = document.getElementById("inqTown");
+    if (townEl && p.town) townEl.value = p.town;
+    var msgEl = document.getElementById("inqMessage");
+    if (msgEl && p.message) msgEl.value = p.message;
+    var ctxEl = $("[data-inquiry-context]", els.panelContent || document);
+    if (ctxEl && p.context) {
+      ctxEl.textContent = p.context;
+      ctxEl.hidden = false;
+    }
 
     var email = contactEmail();
-    $$("[data-contact-email]").forEach(function (el) {
+    $$("[data-contact-email]", els.panelContent || document).forEach(function (el) {
       el.textContent = email || "이메일 주소 준비 중";
     });
-    var link = $("[data-contact-email-link]");
+    var link = $("[data-contact-email-link]", els.panelContent || document);
     if (link && email) link.setAttribute("href", "mailto:" + email);
 
     var kakao = String(CFG.kakaoOpenChat || "").trim();
-    var kakaoBtn = $("[data-kakao-link]");
+    var kakaoBtn = $("[data-kakao-link]", els.panelContent || document);
     if (kakaoBtn && /^https?:\/\//i.test(kakao)) {
       kakaoBtn.hidden = false;
       kakaoBtn.setAttribute("href", kakao);
@@ -808,9 +1154,15 @@
     };
   }
 
+  function inquirySubjectText(d) {
+    return state.inquirySubject
+      ? state.inquirySubject + " — " + (d.shop || d.type)
+      : "광고·입점 문의 — " + (d.shop || d.type + " 문의");
+  }
+
   function inquiryText(d) {
     return [
-      "[시흥 뭉이네 라운지] 광고·입점 문의",
+      "[시흥 뭉이네 라운지] " + inquirySubjectText(d),
       "· 가게 이름: " + (d.shop || "(적지 않음)"),
       "· 업종: " + (d.type || "(적지 않음)"),
       "· 동네: " + (d.town || "(적지 않음)"),
@@ -827,7 +1179,7 @@
       return;
     }
     var d = inquiryValues();
-    var subject = "[시흥 뭉이네 라운지] 광고·입점 문의 — " + (d.shop || d.type + " 문의");
+    var subject = "[시흥 뭉이네 라운지] " + inquirySubjectText(d);
     var href =
       "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(inquiryText(d));
     showToast("메일 앱이 열리면 그대로 보내 주세요. 안 열리면 ‘문의 내용 복사하기’를 눌러 주세요.");
@@ -1343,6 +1695,28 @@
         return;
       }
 
+      /* 단골 하트 ♥ */
+      var likeBtn = e.target.closest("[data-like-key]");
+      if (likeBtn) {
+        e.preventDefault();
+        likeVote(likeBtn.getAttribute("data-like-key"));
+        return;
+      }
+
+      /* 사장님 정보 수정 / 사진 등록 → 문의 창 미리 채우기 */
+      var shopEditEl = e.target.closest("[data-shop-edit]");
+      if (shopEditEl) {
+        e.preventDefault();
+        renderInquiry(ownerPreset("", shopEditEl.getAttribute("data-shop-edit")));
+        return;
+      }
+      var ownerEl = e.target.closest("[data-owner-edit]");
+      if (ownerEl) {
+        e.preventDefault();
+        renderInquiry(ownerPreset(ownerEl.getAttribute("data-owner-edit"), ""));
+        return;
+      }
+
       var inquiryEl = e.target.closest("[data-inquiry]");
       if (inquiryEl) {
         renderInquiry(inquiryEl.dataset.type || "");
@@ -1448,6 +1822,8 @@
     state.moneyOn = loadMoneyPref();
 
     renderAffiliateList();
+    renderTop3("food");
+    renderTop3("hair");
     bindEvents();
     setArchiveOpen(false, false);
     applyMoneyState(false);

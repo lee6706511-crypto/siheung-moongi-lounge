@@ -3409,6 +3409,708 @@ main.container {
   }
 }
 
+/* ---------------------------------------------------------
+   맛집·미용실 Top17 (2027.01.01 실제 데이터 + 전환 기능 3종)
+   - 메인 카드 Top3: 사진·상호·업종·리뷰 수 (+별점 있으면) · 단골 하트 · 사장님 수정
+   - Top7 패널: 1~7위 카드 + 8~17위 상호·업종 목록
+   --------------------------------------------------------- */
+
+/* --- 메인 카드 Top3 --- */
+.t3-row {
+  gap: 8px;
+}
+
+.t3-thumb {
+  position: relative;
+  width: 46px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #ffe9d6;
+  box-shadow: 0 2px 6px rgba(150, 80, 30, 0.12);
+}
+
+.t3-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.t3-rank {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 900;
+  background: #fff;
+  color: #c2541f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  font-variant-numeric: tabular-nums;
+}
+
+.t3-rank.r1 {
+  background: var(--coral);
+  color: #fff;
+}
+
+.t3-rank.r2 {
+  background: #ff9d6e;
+  color: #fff;
+}
+
+.t3-rank.r3 {
+  background: #ffc3a6;
+  color: #8a3d14;
+}
+
+.t3-row .rank-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.t3-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t3-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.t3-cat {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.t3-rev {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #b4552a;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-biz.hair .t3-rev {
+  color: #b3356a;
+}
+
+.t3-star {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #d98200;
+  font-variant-numeric: tabular-nums;
+}
+
+.t3-row.is-partner {
+  background: linear-gradient(90deg, rgba(255, 122, 61, 0.1), rgba(255, 122, 61, 0));
+  border-radius: 10px;
+}
+
+.t3-partner-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+/* 제휴·혜택(쿠폰) 코랄 뱃지 — partner: true 인 가게에만 붙음 */
+.t7-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7a3d, #e8521e);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(232, 82, 30, 0.28);
+}
+
+/* --- 단골 하트 ♥ (메인 카드·Top7 카드 공용) --- */
+.like-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid #ffd3bb;
+  background: #fff;
+  color: #9c7a63;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), background 0.15s var(--ease), border-color 0.15s var(--ease);
+  font-variant-numeric: tabular-nums;
+}
+
+.like-btn:hover {
+  background: #fff6ef;
+}
+
+.like-btn:active {
+  transform: scale(0.94);
+}
+
+.like-btn .like-heart {
+  font-size: 12px;
+  line-height: 1;
+  color: #d9b8a4;
+  transition: color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+
+.like-btn.is-on {
+  background: #fff0ea;
+  border-color: #ffb49a;
+  color: #d94a1e;
+}
+
+.like-btn.is-on .like-heart {
+  color: #ff4d6d;
+  transform: scale(1.12);
+}
+
+.like-btn .like-count {
+  min-width: 1ch;
+  text-align: left;
+}
+
+.like-btn .like-count[hidden] {
+  display: none;
+}
+
+.like-btn--sm {
+  padding: 4px 7px;
+  font-size: 10.5px;
+}
+
+.like-btn--sm .like-heart {
+  font-size: 11px;
+}
+
+.t7-like-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* --- 사장님 정보 수정 ✎ (메인 카드) --- */
+.edit-btn {
+  position: relative;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #b59a86;
+  font-size: 12px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #fff;
+  border-color: #ffd3bb;
+  color: #c2410c;
+}
+
+/* --- Top7 패널 --- */
+.t7-sec {
+  margin: 16px 24px 0;
+}
+
+.t7-sec__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #7a5c46;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.t7-sec__head b {
+  display: inline-flex;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ffebdd;
+  color: #c2541f;
+  flex-shrink: 0;
+}
+
+.panel--hair .t7-sec__head b {
+  background: #ffe0e8;
+  color: #c2255c;
+}
+
+.t7-cards {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.t7-card {
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #f6e3d2;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(160, 90, 40, 0.05);
+}
+
+.t7-card.is-partner {
+  border-color: #ffb48c;
+  background: #fff7f1;
+  box-shadow: 0 6px 18px rgba(255, 107, 53, 0.16);
+}
+
+.t7-card__photo {
+  position: relative;
+  width: 164px;
+  flex-shrink: 0;
+  align-self: stretch;
+  min-height: 122px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffeede;
+}
+
+.t7-card__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.t7-card__rank {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  z-index: 2;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fff;
+  background: #c9a58f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.t7-card__rank.r1 {
+  background: var(--coral);
+}
+
+.t7-card__rank.r2 {
+  background: #ff9d6e;
+}
+
+.t7-card__rank.r3 {
+  background: #ffc3a6;
+  color: #8a3d14;
+}
+
+.t7-card__rank.r4,
+.t7-card__rank.r5,
+.t7-card__rank.r6,
+.t7-card__rank.r7 {
+  background: rgba(255, 255, 255, 0.94);
+  color: #a0562a;
+}
+
+.t7-card__photo .t7-partner {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  z-index: 2;
+}
+
+.t7-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.t7-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+}
+
+.t7-card__title h3 {
+  font-size: 15.5px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #2a1d14;
+  line-height: 1.25;
+}
+
+.t7-card__cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9a7b65;
+}
+
+.t7-card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.t7-stat {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f6efe7;
+  color: #7a5c46;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.t7-stat--rev {
+  background: #ffefe2;
+  color: #c2541f;
+}
+
+.panel--hair .t7-stat--rev {
+  background: #ffe6ed;
+  color: #c2255c;
+}
+
+.t7-stat--star {
+  background: #fff4d6;
+  color: #a86400;
+}
+
+.t7-card__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 5px;
+}
+
+.t7-line {
+  font-size: 11.5px;
+  color: #6b5443;
+  font-weight: 500;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.t7-line a {
+  color: #8a5a36;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.t7-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.t7-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: filter 0.15s var(--ease);
+}
+
+.t7-map:hover {
+  filter: brightness(0.96);
+}
+
+.t7-map--kakao {
+  background: #fee500;
+  color: #3c1e1e;
+}
+
+.t7-map--naver {
+  background: #03c75a;
+  color: #fff;
+}
+
+.t7-edit {
+  align-self: flex-start;
+  margin-top: 6px;
+  border: 1px solid #f0dcc8;
+  background: #fffaf4;
+  color: #9a6a45;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.t7-edit:hover {
+  background: #fff;
+  border-color: #ffc7a3;
+  color: #c2410c;
+}
+
+/* --- 8~17위: 상호·업종만 보여 주는 간단 목록 --- */
+.t7-more {
+  list-style: none;
+  background: #fffaf4;
+  border: 1px solid #f6e3d2;
+  border-radius: 16px;
+  padding: 2px 12px;
+}
+
+.t7-more__row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f0dcc8;
+}
+
+.t7-more__row:last-child {
+  border-bottom: none;
+}
+
+.t7-more__row.is-partner {
+  background: linear-gradient(90deg, rgba(255, 122, 61, 0.1), rgba(255, 122, 61, 0));
+  border-radius: 10px;
+}
+
+.t7-more__rank {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  background: #f4e8dc;
+  color: #a08a79;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.t7-more__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #2a1d14;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.t7-more__cat {
+  flex: 0 1 auto;
+  max-width: 42%;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #9a7b65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.t7-more__map {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #f0dcc8;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.t7-more__map:hover {
+  border-color: #ffc7a3;
+  background: #fff3e8;
+}
+
+.t7-owner-bar {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px dashed #ffc09c;
+  background: #fff7f1;
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  word-break: keep-all;
+}
+
+.t7-owner-bar:hover {
+  background: #ffefe3;
+}
+
+/* --- 사장님 문의 미리 채움 안내 --- */
+.inq__context {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff3e8;
+  border: 1px solid #ffdcc6;
+  color: #a04a1e;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.inq__context[hidden] {
+  display: none;
+}
+
+.panel--hair .t7-card__rank.r1 {
+  background: #e64980;
+}
+
+.panel--hair .t7-card__rank.r2 {
+  background: #ff8fb1;
+}
+
+.panel--hair .t7-card__rank.r3 {
+  background: #ffc2d4;
+  color: #8a1f4a;
+}
+
+@media (max-width: 720px) {
+  .t3-thumb {
+    width: 42px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .t3-name {
+    font-size: 13px;
+  }
+
+  .t3-meta {
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  .t7-sec {
+    margin: 14px 16px 0;
+  }
+
+  .t7-card {
+    gap: 9px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .t7-card__photo {
+    width: 104px;
+    height: 104px;
+    min-height: 0;
+    align-self: flex-start;
+    border-radius: 11px;
+  }
+
+  .t7-card__title h3 {
+    font-size: 14px;
+  }
+
+  .t7-card__cat {
+    font-size: 10.5px;
+  }
+
+  .t7-stat {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .t7-line {
+    font-size: 10.5px;
+  }
+
+  .t7-map {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+
+  .t7-edit {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .t7-more__name {
+    font-size: 12px;
+  }
+
+  .t7-more__cat {
+    font-size: 10px;
+  }
+
+  .biz-sub {
+    max-width: 172px;
+    font-size: 10.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
