@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles-warm.css?v=20270101c">
+  <link rel="stylesheet" href="styles-warm.css?v=20270101d">
 
   <!--
     Google AdSense 승인 후 <head>에 아래 스크립트를 넣어 주세요 (지금은 주석 처리된 상태).
@@ -63,6 +63,7 @@
         <button type="button" data-cat-link="siheung">동네소식</button>
         <button type="button" data-top7="food">맛집 Top7</button>
         <button type="button" data-top7="hair">미용실 Top7</button>
+        <button type="button" data-top7="cafe">카페 Top7</button>
         <button type="button" data-todayhi>오늘도 안녕</button>
       </nav>
 
@@ -79,7 +80,7 @@
       <div class="hero__copy">
         <span class="eyebrow">🐾 우리 동네 한 바퀴</span>
         <h1 id="heroTitle">동네 소식부터 댕냥이 자랑까지, <em>따뜻하게</em> 한 바퀴</h1>
-        <p>시흥 능곡동·정왕동 이웃과 나누는 생활 정보 · 맛집·미용실 Top7 · 직접 만든 앱</p>
+        <p>시흥 능곡동·정왕동 이웃과 나누는 생활 정보 · 맛집·미용실·카페 Top7 · 직접 만든 앱</p>
       </div>
       <div class="hero-meta">
         <span class="wx wx--hero" data-wx title="시흥시 현재 날씨">
@@ -133,8 +134,8 @@
       </article>
     </section>
 
-    <!-- ============ 2행: 동네소식 · 맛집 Top7 · 미용실 Top7 ============ -->
-    <section class="row3" aria-label="동네 소식과 Top7">
+    <!-- ============ 2행: 동네소식 · 맛집 Top7 · 미용실 Top7 · 카페 Top7 (PC 2×2 · 모바일 1열) ============ -->
+    <section class="row3" aria-label="동네 소식과 맛집·미용실·카페 Top7">
       <!-- 동네소식 -->
       <article class="card card-news">
         <img src="assets/news-sunrise.jpg" alt="해돋이 무렵 시흥의 전망대와 붉게 물든 하늘" width="800" height="600">
@@ -200,6 +201,30 @@
           <span class="biz-note">2027.01.01 네이버 리뷰 기준</span>
         </div>
         <button class="card-hit" type="button" data-top7="hair" aria-label="시흥 장현·능곡 미용실 Top7 전체 순위 보기 — 1~7위와 8~17위 10곳"></button>
+      </article>
+
+      <!-- 카페 Top7 -->
+      <article class="card card-biz cafe">
+        <div class="biz-top">
+          <span class="biz-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="#8A5A2B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h23v10a10 10 0 0 1-10 10h-3a10 10 0 0 1-10-10V18Z"/><path d="M32 22h3.5a5 5 0 0 1 0 10H32"/><path d="M16 9c0 2.2 2 2.2 2 4.2"/><path d="M23 7.5c0 2.2 2 2.2 2 4.2"/><path d="M7 43h31"/></svg>
+          </span>
+          <div class="biz-title">
+            <h3>카페 Top7</h3>
+            <span class="biz-sub">장현·능곡 인기 카페 Top7</span>
+          </div>
+          <button class="biz-badge" type="button" data-inquiry data-type="카페"><i aria-hidden="true"></i>입점 문의</button>
+        </div>
+
+        <ol class="rank-list" id="cafeTop3" aria-label="시흥 장현·능곡 카페 Top7 중 1~3위"></ol>
+
+        <div class="biz-foot">
+          <span class="go">Top7 전체 보기 (+10곳)
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="biz-note">2027.01.01 네이버 리뷰 기준</span>
+        </div>
+        <button class="card-hit" type="button" data-top7="cafe" aria-label="시흥 장현·능곡 카페 Top7 전체 순위 보기 — 1~7위와 8~17위 10곳"></button>
       </article>
     </section>
 
@@ -602,6 +627,7 @@
             <select name="type" id="inqType">
               <option value="맛집">맛집</option>
               <option value="미용실">미용실</option>
+              <option value="카페">카페</option>
               <option value="기타">기타</option>
             </select>
           </label>
@@ -636,9 +662,9 @@
     <p class="noscript-note">이 페이지의 카테고리 필터·검색·상세 보기는 자바스크립트를 켜면 사용할 수 있어요.</p>
   </noscript>
 
-  <script src="config.js?v=20270101c"></script>
-  <script src="data.js?v=20270101c"></script>
-  <script src="app.js?v=20270101c"></script>
+  <script src="config.js?v=20270101d"></script>
+  <script src="data.js?v=20270101d"></script>
+  <script src="app.js?v=20270101d"></script>
   <script src="visit-counter.js?v=20270101" data-visit-key="home"></script>
 </body>
 </html>

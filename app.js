@@ -1,7 +1,7 @@
 /* =========================================================
    시흥 뭉이네 라운지 — 화면 동작 (2027.01 따뜻한 코랄 리뉴얼)
    · 실시간 검색 · 카테고리 필터 · 전체 콘텐츠 보관함(접힘/펼침)
-   · 카드 상세 모달 · 「오늘도 안녕」 패널 · 맛집/미용실 Top7 패널
+   · 카드 상세 모달 · 「오늘도 안녕」 패널 · 맛집/미용실/카페 Top7 패널
    · 「광고·입점 문의」 패널 (mailto + 문의 내용 복사)
    · 수익화 슬롯 ON/OFF 토글
    ========================================================= */
@@ -26,14 +26,15 @@
   var lastFocused = null;
   var toastTimer = null;
 
-  /* 맛집·미용실 Top17 — data.js 의 window.PPUKKU_TOP17
+  /* 맛집·미용실·카페 Top17 — data.js 의 window.PPUKKU_TOP17
      · 2027.01.01 네이버 플레이스 방문자 리뷰 수 기준 검증 데이터 (예시 업체명 없음)
      · top7[0..6] = 1~7위 카드, more[0..9] = 8~17위 상호·업종만 보여 주는 간단 목록 */
   var TOP17 = window.PPUKKU_TOP17 || {};
   var TOP7 = {};
-  ["food", "hair"].forEach(function (k) {
+  ["food", "hair", "cafe"].forEach(function (k) {
     if (TOP17[k]) TOP7[k] = TOP17[k];
   });
+  var TOP17_UNIT_FALLBACK = { food: "맛집", hair: "미용실", cafe: "카페" };
 
   function $(sel, root) {
     return (root || document).querySelector(sel);
@@ -824,7 +825,7 @@
   }
 
   function findShop(key) {
-    var groups = ["food", "hair"];
+    var groups = ["food", "hair", "cafe"];
     for (var g = 0; g < groups.length; g++) {
       var grp = TOP17[groups[g]];
       if (!grp) continue;
@@ -848,7 +849,7 @@
   /* ---------------- 메인 화면 Top3 (맛집/미용실 카드 안) ---------------- */
   function renderTop3(groupKey) {
     var g = TOP17[groupKey];
-    var ol = document.getElementById(groupKey === "food" ? "foodTop3" : "hairTop3");
+    var ol = document.getElementById(groupKey + "Top3");
     if (!g || !ol) return;
     var shops = (g.top7 || []).slice(0, 3);
     ol.innerHTML = shops
@@ -914,11 +915,12 @@
   function renderTop7(key) {
     var g = TOP17[key];
     if (!g) return;
-    var unit = g.unit || (key === "hair" ? "미용실" : "맛집");
+    var unit = g.unit || TOP17_UNIT_FALLBACK[key] || "맛집";
 
     var top = (g.top7 || [])
       .map(function (s) {
         var star = typeof s.rating === "number" ? '<span class="t7-stat t7-stat--star">★ ' + s.rating + "</span>" : "";
+        var hoursText = s.hours ? s.hours : "영업시간 전화 확인";
         var maps = "";
         if (s.kakaoMap) {
           maps +=
@@ -974,7 +976,7 @@
           star +
           "</div>" +
           '<div class="t7-card__lines">' +
-          (s.hours ? '<span class="t7-line">🕒 ' + esc(s.hours) + "</span>" : "") +
+          '<span class="t7-line">🕒 ' + esc(hoursText) + "</span>" +
           phone +
           "</div>" +
           '<div class="t7-card__actions">' +
@@ -1071,7 +1073,7 @@
   function ownerPreset(kind, shopKey) {
     var found = shopKey ? findShop(shopKey) : null;
     var group = found ? found.group : top17Group(kind);
-    var unit = group && group.unit ? group.unit : kind === "hair" ? "미용실" : "맛집";
+    var unit = group && group.unit ? group.unit : TOP17_UNIT_FALLBACK[kind] || "맛집";
     var subject = "정보 수정 / 대표 사진 등록 문의";
     if (found && found.shop) {
       var s = found.shop;
@@ -1824,6 +1826,7 @@
     renderAffiliateList();
     renderTop3("food");
     renderTop3("hair");
+    renderTop3("cafe");
     bindEvents();
     setArchiveOpen(false, false);
     applyMoneyState(false);
