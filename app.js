@@ -301,6 +301,18 @@
         "</ul>"
       : "";
 
+    var preview = item.preview && item.preview.src
+      ? '<figure class="modal__preview"><a href="' +
+        esc(item.preview.href || item.preview.src) +
+        '" target="_blank" rel="noopener noreferrer"><img src="' +
+        esc(item.preview.src) +
+        '" alt="' +
+        esc(item.preview.alt || item.title) +
+        '" loading="lazy" decoding="async"></a>' +
+        (item.preview.caption ? "<figcaption>" + esc(item.preview.caption) + "</figcaption>" : "") +
+        "</figure>"
+      : "";
+
     var note = item.note ? '<p class="modal__note">' + esc(item.note) + "</p>" : "";
 
     var tags = (item.tags || []).length
@@ -321,12 +333,17 @@
       ? '<div class="modal__actions">' +
         links
           .map(function (l, idx) {
+            var cls = "btn " + (idx === 0 ? "btn--primary" : "btn--ghost");
+            var hit = l.hitKey ? ' data-hit-key="' + esc(l.hitKey) + '"' : "";
+            if (l.download) {
+              return (
+                '<a class="' + cls + '" href="' + esc(l.url) + '" download' + hit + ">" +
+                esc(l.label || "내려받기") +
+                " ⬇</a>"
+              );
+            }
             return (
-              '<a class="btn ' +
-              (idx === 0 ? "btn--primary" : "btn--ghost") +
-              '" href="' +
-              esc(l.url) +
-              '" target="_blank" rel="noopener noreferrer">' +
+              '<a class="' + cls + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"' + hit + ">" +
               esc(l.label || "자세히 보기") +
               " ↗</a>"
             );
@@ -359,6 +376,7 @@
       paragraphs +
       bullets +
       note +
+      preview +
       tags +
       actions +
       "</div>";

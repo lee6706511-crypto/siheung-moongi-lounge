@@ -2111,6 +2111,36 @@ button.affiliate-row {
   color: var(--muted);
 }
 
+.modal__preview {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal__preview a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.modal__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.modal__preview figcaption {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 /* ---------------------------------------------------------
    토스트
    --------------------------------------------------------- */
