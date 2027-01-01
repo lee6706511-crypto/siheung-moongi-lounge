@@ -176,34 +176,41 @@
     if (typeof fetch !== "function") return;
     var url =
       "https://api.open-meteo.com/v1/forecast?latitude=37.38&longitude=126.80&current=temperature_2m,weather_code&timezone=Asia%2FSeoul";
-    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = window.setTimeout(function () {
-      if (ctrl) ctrl.abort();
-    }, 5000);
-    var done = function () {
-      window.clearTimeout(timer);
-    };
-    fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("weather " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var cur = data && data.current;
-        if (!cur || typeof cur.temperature_2m !== "number") throw new Error("weather data");
-        var code = WX_CODE[cur.weather_code] || ["🌤", "날씨"];
-        var temp = Math.round(cur.temperature_2m);
-        setWeather(
-          code[0],
-          "시흥시 " + temp + "°C",
-          "시흥시 현재 날씨 · " + code[1] + " · " + temp + "°C (Open-Meteo 실시간)"
-        );
+
+    function attempt(retry) {
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = window.setTimeout(function () {
+        if (ctrl) ctrl.abort();
+      }, 6000);
+      var done = function () {
+        window.clearTimeout(timer);
+      };
+      var retryLater = function () {
         done();
-      })
-      .catch(function () {
-        setWeather("🌤", "시흥시 날씨", "시흥시 날씨 — 지금은 불러오지 못했어요");
-        done();
-      });
+        if (retry < 1) window.setTimeout(function () { attempt(retry + 1); }, 2000);
+        else setWeather("🌤", "시흥시 날씨", "시흥시 날씨 — 지금은 불러오지 못했어요");
+      };
+      fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("weather " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var cur = data && data.current;
+          if (!cur || typeof cur.temperature_2m !== "number") throw new Error("weather data");
+          var code = WX_CODE[cur.weather_code] || ["🌤", "날씨"];
+          var temp = Math.round(cur.temperature_2m);
+          setWeather(
+            code[0],
+            "시흥시 " + temp + "°C",
+            "시흥시 현재 날씨 · " + code[1] + " · " + temp + "°C (Open-Meteo 실시간)"
+          );
+          done();
+        })
+        .catch(retryLater);
+    }
+
+    attempt(0);
   }
 
   /* ---------------- 복사 · 공유 ---------------- */
