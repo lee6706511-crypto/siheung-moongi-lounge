@@ -16,7 +16,7 @@
 | `styles.css` | 개인정보처리방침 등 문서 페이지용 기존 스타일 |
 | `app.js` | 실시간 검색 · 카테고리 필터 · 전체 콘텐츠 접기/펼치기 · 카드 상세 모달 · 「오늘도 안녕」 패널 · Top7 패널 · 광고·입점 문의 패널 · 자유게시판(localStorage) · 시흥시 날씨(Open-Meteo) · 공유하기 |
 | `data.js` | 반려동물 자랑·시흥 소식·작품·앱·추천 아이템 내용과 링크 (새 글은 여기에 추가) |
-| `config.js` | 브랜드 · 문의(`contactEmail` · `kakaoOpenChat`) · 게시판 서버 훅(`board`) · 애드센스 값 |
+| `config.js` | 브랜드 · 문의(`contactEmail` · `kakaoOpenChat`) · 게시판 Supabase 훅(`boardSupabaseUrl` · `boardSupabaseAnonKey` · `boardTable`) · 애드센스 값 |
 | `visit-counter.js` | 익명 방문자 수(Abacus 공개 카운터). 쿠키 없음, `localhost`·`file://`·`?nocount=1`에서는 숫자가 오르지 않음 |
 | `privacy.html` | 개인정보처리방침 초안 |
 | `neunggok-parking-map.html` | 능곡동 주정차 CCTV 지도 (Leaflet) |
@@ -112,7 +112,7 @@ brand: {
 
 > 📮 **광고·입점 문의** — `config.js`의 `contactEmail` 한 줄만 바꾸면 사이트 전체 문의 창(`이메일로 문의 보내기`)의 받는 주소가 바뀝니다. `kakaoOpenChat`에 `https://open.kakao.com/...` 주소를 넣으면 문의 창에 카카오톡 버튼이 자동으로 생깁니다.
 >
-> 📝 **우리동네 자유게시판** — 지금은 작성 글이 이 기기(`localStorage`)에만 임시 저장되고 화면에도 그렇게 안내됩니다. 이웃 모두와 글을 나누려면 `config.js`의 `board.supabaseUrl` · `board.supabaseAnonKey`(공개용 anon 키만!) · `board.table`을 채우세요 — 게시판이 자동으로 서버 모드로 바뀝니다. (테이블 예시 SQL은 `config.js` 주석에 있음)
+> 📝 **우리동네 자유게시판** — 지금은 작성 글이 이 기기(`localStorage`)에만 임시 저장되고 화면에도 그렇게 안내됩니다. 이웃 모두와 글을 나누려면 `config.js`의 `boardSupabaseUrl` · `boardSupabaseAnonKey`(공개용 anon 키만!) · `boardTable`("lounge_posts")을 채우세요 — 게시판이 자동으로 서버 모드로 바뀝니다. (테이블·RLS 예시 SQL은 `config.js` 주석에 있음 · service_role 키는 절대 넣지 않습니다)
 >
 > 🌤 **시흥시 날씨** — `app.js`가 Open-Meteo(`api.open-meteo.com`)를 브라우저에서 바로 불러옵니다. 키 없음 · 무료. 인터넷이 안 되면 `🌤 시흥시 날씨`로 조용히 남습니다.
 

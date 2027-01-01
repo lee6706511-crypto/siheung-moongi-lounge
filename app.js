@@ -845,16 +845,16 @@
 
   /* ---------------- 우리동네 자유게시판 ----------------
      · 기본값: 이 기기(localStorage)에만 저장 — 이웃과 함께 보는 서버는 아직 없음(숨기지 않고 안내 문구로 표시)
-     · config.js 에 board.supabaseUrl / board.supabaseAnonKey 를 넣으면 그때부터 서버(Supabase REST)에 저장 */
+     · config.js 에 boardSupabaseUrl / boardSupabaseAnonKey 를 넣으면 그때부터 서버(Supabase REST)에 저장 */
   var BOARD_KEY = "ppukku.board.v1";
   var TOPIC_CLASS = { "자유": "free", "맛집추천": "food", "미용실후기": "hair", "정보": "info" };
 
   function boardCfg() {
     var b = CFG.board || {};
     return {
-      url: String(b.supabaseUrl || "").replace(/\/+$/, ""),
-      key: String(b.supabaseAnonKey || ""),
-      table: String(b.table || "lounge_posts")
+      url: String(CFG.boardSupabaseUrl || b.supabaseUrl || "").replace(/\/+$/, ""),
+      key: String(CFG.boardSupabaseAnonKey || b.supabaseAnonKey || ""),
+      table: String(CFG.boardTable || b.table || "lounge_posts")
     };
   }
 

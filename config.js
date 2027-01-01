@@ -50,27 +50,50 @@ window.PPUKKU_CONFIG = {
   },
 
   /* =========================================================
-     우리동네 자유게시판 서버 연결 (선택)
+     우리동네 자유게시판 서버 연결 (Supabase · 무료 · 선택)
      ---------------------------------------------------------
-     지금은 비워 두어서 작성 글이 이 기기(localStorage)에만 임시 저장됩니다.
-     이웃 모두가 같은 글을 보게 하려면 Supabase 프로젝트를 만들고 아래를 채우세요.
-       · 테이블 예시 (SQL):
-           create table lounge_posts (
-             id uuid primary key default gen_random_uuid(),
-             topic text not null,
-             nick text not null,
-             body text not null,
-             created_at timestamptz not null default now()
-           );
-           alter table lounge_posts enable row level security;
-           create policy "anyone can read" on lounge_posts for select using (true);
-           create policy "anyone can post" on lounge_posts for insert with check (true);
-       · 여기에는 공개용 anon(publishable) 키만 넣으세요 — service_role 비밀 키는 절대 넣지 않습니다.
-       · 값을 채우면 게시판이 자동으로 서버 모드로 바뀝니다.
+     지금은 세 값이 비어 있어서 작성 글이 '이 기기(localStorage)'에만 임시 저장됩니다.
+     아래 세 줄을 채우면 게시판이 자동으로 '이웃 모두와 함께 보는 서버 모드'로 바뀝니다.
+       boardSupabaseUrl     = "https://<프로젝트ref>.supabase.co"
+       boardSupabaseAnonKey = 공개용 anon(publishable) 키 — 브라우저에 노출되는 공개 키
+       boardTable           = "lounge_posts"
+
+     ⚠️ service_role(secret) 키 · DB 비밀번호 같은 비밀 값은 절대 넣지 마세요. 이 파일은 누구나 볼 수 있습니다.
+     ---------------------------------------------------------
+     Supabase 대시보드 → SQL Editor 에서 아래를 그대로 실행하세요.
+     (공개 읽기 SELECT · 공개 쓰기 INSERT 만 허용, DELETE·UPDATE 권한은 anon 에 주지 않음)
+
+       create table if not exists public.lounge_posts (
+         id uuid primary key default gen_random_uuid(),
+         topic text not null check (char_length(topic) between 1 and 20),
+         nick text not null check (char_length(nick) between 1 and 20),
+         body text not null check (char_length(btrim(body)) between 1 and 500),
+         created_at timestamptz not null default now()
+       );
+
+       alter table public.lounge_posts enable row level security;
+       revoke all on table public.lounge_posts from anon;
+       grant select, insert on table public.lounge_posts to anon;
+       -- DELETE·UPDATE 권한은 anon 에 주지 않습니다 (글 수정·삭제는 대시보드에서만).
+
+       drop policy if exists "lounge_posts_select_public" on public.lounge_posts;
+       create policy "lounge_posts_select_public"
+         on public.lounge_posts for select
+         to anon using (true);
+
+       drop policy if exists "lounge_posts_insert_public" on public.lounge_posts;
+       create policy "lounge_posts_insert_public"
+         on public.lounge_posts for insert
+         to anon with check (
+           char_length(topic) between 1 and 20
+           and char_length(nick) between 1 and 20
+           and char_length(btrim(body)) between 1 and 500
+           -- 도배 방지: 최근 1분 사이 전체 새 글이 30개를 넘으면 INSERT를 거부합니다.
+           and (select count(*) from public.lounge_posts p
+                where p.created_at > now() - interval '1 minute') < 30
+         );
      ========================================================= */
-  board: {
-    supabaseUrl: "",
-    supabaseAnonKey: "",
-    table: "lounge_posts"
-  }
+  boardSupabaseUrl: "",
+  boardSupabaseAnonKey: "",
+  boardTable: "lounge_posts"
 };
