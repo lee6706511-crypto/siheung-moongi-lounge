@@ -112,7 +112,7 @@ brand: {
 
 > 📮 **광고·입점 문의** — `config.js`의 `contactEmail` 한 줄만 바꾸면 사이트 전체 문의 창(`이메일로 문의 보내기`)의 받는 주소가 바뀝니다. `kakaoOpenChat`에 `https://open.kakao.com/...` 주소를 넣으면 문의 창에 카카오톡 버튼이 자동으로 생깁니다.
 >
-> 📝 **우리동네 자유게시판** — 지금은 작성 글이 이 기기(`localStorage`)에만 임시 저장되고 화면에도 그렇게 안내됩니다. 이웃 모두와 글을 나누려면 `config.js`의 `boardSupabaseUrl` · `boardSupabaseAnonKey`(공개용 anon 키만!) · `boardTable`("lounge_posts")을 채우세요 — 게시판이 자동으로 서버 모드로 바뀝니다. (테이블·RLS 예시 SQL은 `config.js` 주석에 있음 · service_role 키는 절대 넣지 않습니다)
+> 📝 **우리동네 자유게시판** — 2027-01-01 Supabase 프로젝트 `pet-town-db` 의 `public.lounge_posts` 테이블에 연결했습니다(`config.js`의 `boardSupabaseUrl` · `boardSupabaseAnonKey`(공개용 publishable 키) · `boardTable`). 이제 모든 방문자가 같은 글을 보고 바로 글을 올릴 수 있습니다. RLS: anon 에 SELECT·INSERT 만 허용(UPDATE·DELETE·TRUNCATE 없음), INSERT 는 길이(1~20/1~20/1~500자)와 도배 방지(최근 1분 전체 30건) 검사를 통과해야 합니다. secret(service_role) 키는 절대 `config.js`에 넣지 않습니다. 연결이 끊기면 게시판은 자동으로 이 기기(localStorage) 임시 저장 모드로 내려오고 화면에 그렇게 안내됩니다.
 >
 > 🌤 **시흥시 날씨** — `app.js`가 Open-Meteo(`api.open-meteo.com`)를 브라우저에서 바로 불러옵니다. 키 없음 · 무료. 인터넷이 안 되면 `🌤 시흥시 날씨`로 조용히 남습니다.
 

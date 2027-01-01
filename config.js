@@ -50,50 +50,23 @@ window.PPUKKU_CONFIG = {
   },
 
   /* =========================================================
-     우리동네 자유게시판 서버 연결 (Supabase · 무료 · 선택)
+     우리동네 자유게시판 서버 연결 (Supabase · 무료 · 2027-01-01 연결 완료)
      ---------------------------------------------------------
-     지금은 세 값이 비어 있어서 작성 글이 '이 기기(localStorage)'에만 임시 저장됩니다.
-     아래 세 줄을 채우면 게시판이 자동으로 '이웃 모두와 함께 보는 서버 모드'로 바뀝니다.
-       boardSupabaseUrl     = "https://<프로젝트ref>.supabase.co"
-       boardSupabaseAnonKey = 공개용 anon(publishable) 키 — 브라우저에 노출되는 공개 키
-       boardTable           = "lounge_posts"
+     지금은 Supabase 프로젝트 pet-town-db 의 public.lounge_posts 테이블에 글이 쌓여
+     모든 방문자가 같은 글을 실시간으로 볼니다. (테이블·RLS 설정 완료)
 
-     ⚠️ service_role(secret) 키 · DB 비밀번호 같은 비밀 값은 절대 넣지 마세요. 이 파일은 누구나 볼 수 있습니다.
-     ---------------------------------------------------------
-     Supabase 대시보드 → SQL Editor 에서 아래를 그대로 실행하세요.
-     (공개 읽기 SELECT · 공개 쓰기 INSERT 만 허용, DELETE·UPDATE 권한은 anon 에 주지 않음)
+     · boardSupabaseUrl     = 프로젝트 주소 (https://<ref>.supabase.co)
+     · boardSupabaseAnonKey = 공개용 publishable(anon) 키 — 브라우저에 노출되는 공개 키
+     · boardTable           = lounge_posts
+     ⚠️ secret(service_role) 키는 절대 여기 넣지 마세요. 이 파일은 누구나 볼 수 있습니다.
 
-       create table if not exists public.lounge_posts (
-         id uuid primary key default gen_random_uuid(),
-         topic text not null check (char_length(topic) between 1 and 20),
-         nick text not null check (char_length(nick) between 1 and 20),
-         body text not null check (char_length(btrim(body)) between 1 and 500),
-         created_at timestamptz not null default now()
-       );
-
-       alter table public.lounge_posts enable row level security;
-       revoke all on table public.lounge_posts from anon;
-       grant select, insert on table public.lounge_posts to anon;
-       -- DELETE·UPDATE 권한은 anon 에 주지 않습니다 (글 수정·삭제는 대시보드에서만).
-
-       drop policy if exists "lounge_posts_select_public" on public.lounge_posts;
-       create policy "lounge_posts_select_public"
-         on public.lounge_posts for select
-         to anon using (true);
-
-       drop policy if exists "lounge_posts_insert_public" on public.lounge_posts;
-       create policy "lounge_posts_insert_public"
-         on public.lounge_posts for insert
-         to anon with check (
-           char_length(topic) between 1 and 20
-           and char_length(nick) between 1 and 20
-           and char_length(btrim(body)) between 1 and 500
-           -- 도배 방지: 최근 1분 사이 전체 새 글이 30개를 넘으면 INSERT를 거부합니다.
-           and (select count(*) from public.lounge_posts p
-                where p.created_at > now() - interval '1 minute') < 30
-         );
+     ---- 저장된 보안 설정 (이미 적용됨 · 다시 만들 때 참고) ----
+       · public.lounge_posts : id uuid PK · topic · nick · body(1~500자) · created_at
+       · RLS 켬 · anon 권한: SELECT · INSERT 만 (UPDATE · DELETE · TRUNCATE 없음)
+       · INSERT 정책: 길이 검사(topic 1~20 / nick 1~20 / body 1~500)
+                     + 도배 방지 — 최근 1분 사이 전체 새 글이 30개를 넘으면 거부
      ========================================================= */
-  boardSupabaseUrl: "",
-  boardSupabaseAnonKey: "",
+  boardSupabaseUrl: "https://shasdlaycifkypanlwov.supabase.co",
+  boardSupabaseAnonKey: "sb_publishable_2boD01rZyBNcf8MKrLKlHg_C5YIDlid",
   boardTable: "lounge_posts"
 };
