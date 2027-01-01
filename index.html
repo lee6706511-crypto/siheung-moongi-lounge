@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>시흥 뭉이네 라운지 — 반려동물 자랑 · 시흥 소식 · 우리동네</title>
   <meta name="description" content="시흥 뭉이네 라운지는 시흥의 동네 소식, 사랑스러운 반려동물 자랑, AI 창작과 직접 만든 생활 앱을 한 곳에 모은 우리동네 라운지입니다.">
-  <meta name="theme-color" content="#FAF7F2">
+  <meta name="theme-color" content="#FFF7EE">
   <meta name="author" content="시흥 뭉이네 라운지">
   <meta name="google-site-verification" content="YI5YNdDXb3IE0_7v40EyNEb_GOlYL8o9kxY0cCt1304" />
   <meta name="naver-site-verification" content="8cc85c553cc859260031285d1f3d2f1a643dfa72" />
@@ -23,8 +23,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles-warm.css?v=20270101b">
 
   <!--
     Google AdSense 승인 후 <head>에 아래 스크립트를 넣어 주세요 (지금은 주석 처리된 상태).
@@ -32,332 +32,646 @@
   -->
 </head>
 <body id="top">
-  <a class="skip-link" href="#feed">본문으로 바로 가기</a>
+  <a class="skip-link" href="#archive">본문으로 바로 가기</a>
 
   <!-- ============ 상단 바 ============ -->
   <header class="topbar">
-    <div class="container topbar__inner">
-      <a class="brand" href="#top" aria-label="시흥 뭉이네 라운지 홈으로">
-        <span class="brand__mark" aria-hidden="true">
-          <img src="assets/favicon.svg" alt="" width="38" height="38">
+    <div class="container head-row">
+      <a class="logo" href="#top" aria-label="시흥 뭉이네 라운지 홈으로">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="6.2" cy="10.2" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="10.2" cy="6.2" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="14.9" cy="6.4" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="18.4" cy="10.6" rx="2.2" ry="2.7" fill="#fff"/><path d="M12.2 11.2c2.9 0 5.6 2 5.6 4.6 0 1.9-1.6 3.1-3.4 3.1-1 0-1.6-.5-2.3-.5-.7 0-1.3.5-2.3.5-1.8 0-3.4-1.2-3.4-3.1 0-2.6 2.8-4.6 5.8-4.6Z" fill="#fff"/></svg>
         </span>
-        <span class="brand__text">
-          <span class="brand__name" data-brand-name>시흥 뭉이네 라운지</span>
-          <span class="brand__tag" data-brand-tagline>반려동물 자랑 · 시흥 소식 · 우리동네</span>
+        <span class="logo__text">
+          <strong data-brand-name>시흥 뭉이네 라운지</strong>
+          <small>우리 동네 따뜻한 이야기</small>
         </span>
       </a>
 
-      <nav class="topnav" aria-label="주요 메뉴">
-        <a class="topnav__pet" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>반려동물 자랑 <span class="ext-arrow" aria-hidden="true">↗</span></a>
-        <a href="#feed" data-tab-link="siheung">시흥 소식</a>
-        <a href="neunggok-parking-map.html">🗺️ 주정차 CCTV 지도</a>
-        <a href="pet-map.html">🐾 반려동물 동반 지도</a>
-        <a href="#feed" data-tab-link="creative">AI 창작</a>
-        <a href="#feed" data-tab-link="apps">만든 앱</a>
-        <a href="#money">수익화·협찬</a>
+      <span class="wx wx--head" data-wx title="시흥시 현재 날씨">
+        <span class="wx__emoji" data-wx-emoji aria-hidden="true">🌤</span>
+        <span class="wx__text" data-wx-text>시흥시 날씨</span>
+      </span>
+
+      <form class="search" id="searchForm" role="search" aria-label="사이트 검색">
+        <svg class="search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2A996" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" name="q" type="search" placeholder="동네 소식·맛집·미용실 검색" autocomplete="off" aria-label="콘텐츠 검색">
+        <button class="search__key" type="submit">검색</button>
+      </form>
+
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>반려동물 자랑</a>
+        <button type="button" data-cat-link="siheung">동네소식</button>
+        <button type="button" data-top7="food">맛집 Top7</button>
+        <button type="button" data-top7="hair">미용실 Top7</button>
+        <button type="button" data-todayhi>오늘도 안녕</button>
       </nav>
 
-      <a class="btn btn--ink btn--sm topbar__cta" data-youtube-channel href="https://www.youtube.com/channel/UCSE9wcmRwqWPL8ZUCIkg80w/shorts" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널</a>
+      <button class="cta-top" type="button" data-inquiry>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>
+        광고·입점 문의
+      </button>
     </div>
   </header>
 
-  <main>
-    <!-- ============ 히어로 ============ -->
-    <section class="hero container" aria-labelledby="heroTitle">
+  <!-- ============ 히어로 ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-row">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-brand-tagline>반려동물 자랑 · 시흥 소식 · 우리동네</span></p>
-        <h1 class="hero__title" id="heroTitle">
-          <span data-brand-first>시흥 뭉이네</span> <em data-brand-last>라운지</em>
-        </h1>
-        <p class="hero__lede" data-brand-intro>시흥의 동네 소식, 사랑스러운 반려동물 자랑, AI 창작과 생활 앱을 한 자리에 모았습니다. 구경하고, 가져가고, 함께 나눠요.</p>
-
-        <div class="hero__cta">
-          <a class="btn btn--pet btn--lg" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 동네 반려동물 자랑 바로가기 <span class="ext-arrow" aria-hidden="true">↗</span></a>
-          <span class="hero__cta-note">동네 반려동물 자랑방 — 사진 피드 · 이달의 TOP 7 · 글쓰기</span>
-        </div>
-
-        <form class="search" id="heroSearchForm" role="search" aria-label="사이트 검색">
-          <svg class="search__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="searchInput" name="q" type="search" placeholder="찾아보기 — 해돋이, 버스, 뭉이, 골프…" autocomplete="off" aria-label="콘텐츠 검색">
-          <button class="search__btn" type="submit">검색</button>
-        </form>
-
-        <div class="hero__quick">
-          <a class="pill-link" data-youtube-channel href="https://www.youtube.com/channel/UCSE9wcmRwqWPL8ZUCIkg80w/shorts" target="_blank" rel="noopener noreferrer">▶ 유튜브 「뿌꾸」</a>
-          <a class="pill-link" data-youtube-playlist href="https://www.youtube.com/playlist?list=PLZWrK6kxpkwY" target="_blank" rel="noopener noreferrer">🐱 뭉이 시리즈 재생목록</a>
-          <a class="pill-link" href="#feed" data-tab-link="pets">🐱 뭉이 이야기 모아보기</a>
-          <a class="pill-link" href="neunggok-parking-map.html">🗺️ 능곡동 주정차 CCTV 지도</a>
-          <a class="pill-link" href="pet-map.html">🐕 반려동물 동반 산책·카페 지도</a>
-        </div>
-
-        <p class="hero__issue" data-brand-issue>Vol. 01 · 2026.12.28</p>
+        <span class="eyebrow">🐾 우리 동네 한 바퀴</span>
+        <h1 id="heroTitle">동네 소식부터 댕냥이 자랑까지, <em>따뜻하게</em> 한 바퀴</h1>
+        <p>시흥 능곡동·정왕동 이웃과 나누는 생활 정보 · 맛집·미용실 Top7 · 직접 만든 앱</p>
       </div>
+      <div class="hero-meta">
+        <span class="wx wx--hero" data-wx title="시흥시 현재 날씨">
+          <span class="wx__emoji" data-wx-emoji aria-hidden="true">🌤</span>
+          <span class="wx__text" data-wx-text>시흥시 날씨</span>
+        </span>
+        <span class="hero-date"><span class="dot" aria-hidden="true"></span><span id="heroDate">2027. 1. 1. 금요일</span></span>
+        <button class="pill-btn pill-btn--write" type="button" data-board-focus>✏️ 자유롭게 글쓰기</button>
+        <button class="pill-btn" type="button" data-share-page>🔗 공유</button>
+      </div>
+    </div>
+  </section>
 
-      <div class="hero__visual">
-        <div class="hero__frame">
-          <button class="hero__card" type="button" data-open="c-gaetgol-snow" aria-label="대표작 해돋이 명소 시흥 자세히 보기">
-            <img src="assets/creative-gaetgol-snow.jpg" alt="눈 내리는 시흥 갯골생태공원의 S자 물길과 흔들전망대, 해돋이" width="800" height="600">
-            <span class="hero__grad" aria-hidden="true"></span>
-            <span class="hero__card-top">
-              <span class="hero__badge">이달의 대표작</span>
-            </span>
-            <span class="hero__card-body">
-              <span class="hero__card-title">해돋이 명소 시흥</span>
-              <span class="hero__card-sub">눈 내리는 갯골 · 미생의 다리 · 흔들전망대 — 30초 쇼츠</span>
-            </span>
-            <span class="hero__play" aria-hidden="true">▶</span>
+  <main class="container" id="main">
+
+    <!-- ============ 1행: 대표 카드 2장 ============ -->
+    <section class="row2" aria-label="대표 바로가기">
+      <!-- 반려동물 자랑 -->
+      <a class="card card-pet" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>
+        <span class="photo">
+          <img src="assets/pets-moongi.jpg" alt="빨간 캔을 궁금한 듯 냄새 맡는 접힌 귀 크림·화이트 고양이 뭉이" width="800" height="600">
+          <span class="tag">이달의 댕냥이 · 뭉이</span>
+        </span>
+        <span class="body">
+          <span class="kicker">우리동네 댕냥자랑</span>
+          <h3>반려동물 자랑</h3>
+          <span class="desc">뭉이와 동네 친구들의 사진 피드. 이달의 TOP 7과 우리 아이 자랑 글쓰기까지 한 곳에서.</span>
+          <span class="pill-go">자랑방 구경하기
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </span>
+      </a>
+
+      <!-- 오늘도 안녕 -->
+      <article class="card card-today">
+        <div class="heart">
+          <picture>
+            <source type="image/webp" srcset="assets/today-hi/hero-heart.webp">
+            <img src="assets/today-hi/hero-heart.png" alt="은은한 은색 링 위에 빛나는 하트 버튼 — 오늘도 안녕" width="512" height="512">
+          </picture>
+        </div>
+        <div class="today-body">
+          <span class="tag">직접 만든 앱 · v1.1.1</span>
+          <h3>오늘도 안녕</h3>
+          <p class="desc">하트를 한 번 누르면 두 사람의 오늘 안부가 색으로 바뀌어요. 멀리 계신 가족과 매일 안부를 나눠요.</p>
+          <span class="go">앱 만나보기
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </div>
+        <button class="card-hit" type="button" data-todayhi aria-label="오늘도 안녕 앱 만나보기 — 안드로이드 다운로드, 아이폰·웹 바로가기, 사용설명서"></button>
+      </article>
+    </section>
+
+    <!-- ============ 2행: 동네소식 · 맛집 Top7 · 미용실 Top7 ============ -->
+    <section class="row3" aria-label="동네 소식과 Top7">
+      <!-- 동네소식 -->
+      <article class="card card-news">
+        <img src="assets/news-sunrise.jpg" alt="해돋이 무렵 시흥의 전망대와 붉게 물든 하늘" width="800" height="600">
+        <span class="shade" aria-hidden="true"></span>
+        <div class="inner">
+          <span class="kicker">시흥 소식</span>
+          <button class="news-badge" type="button" data-open="n-siru" aria-label="시흥화폐 시루 2027 꿀팁 보기">🪙 시루 꿀팁</button>
+          <h3>동네소식</h3>
+          <div class="news-lines">
+            <button type="button" data-open="n-siru"><i aria-hidden="true"></i>시흥화폐 시루 2027 개편 · 할인 한도·충전 시간 변경</button>
+            <button type="button" data-open="n-bus"><i aria-hidden="true"></i>31·31-3·61번 버스 노선·정류장 변경</button>
+            <button type="button" data-open="n-sunrise"><i aria-hidden="true"></i>2027 시흥·안산 해돋이 명소 5선 — 새해 첫 일출</button>
+          </div>
+          <button class="go" type="button" data-cat-link="siheung">오늘의 소식 보기
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </button>
         </div>
+      </article>
+
+      <!-- 맛집 Top7 -->
+      <article class="card card-biz food">
+        <div class="biz-top">
+          <span class="biz-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="#E0601F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v14a4 4 0 0 0 4 4h0a4 4 0 0 0 4-4V6"/><path d="M19 6v36"/><path d="M15 6v10M23 6v10"/><path d="M33 6c-3 0-5 4-5 11 0 4 2 7 5 7v18"/><path d="M33 6v36"/></svg>
+          </span>
+          <div class="biz-title">
+            <h3>맛집 Top7</h3>
+            <span class="biz-sub">시흥 사람들이 자주 찾는 인기 맛집</span>
+          </div>
+          <button class="biz-badge" type="button" data-inquiry data-type="맛집"><i aria-hidden="true"></i>입점 문의</button>
+        </div>
+
+        <ol class="rank-list" aria-label="맛집 Top7 예시 순위 1~3위">
+          <li class="rank-row">
+            <span class="rank r1">1</span>
+            <div class="rank-body">
+              <div class="rank-name">○○식당 <em>(예시)</em></div>
+              <div class="rank-meta">능곡동 · 한식 · 제육볶음이 인기</div>
+            </div>
+          </li>
+          <li class="rank-row">
+            <span class="rank r2">2</span>
+            <div class="rank-body">
+              <div class="rank-name">○○갈비 <em>(예시)</em></div>
+              <div class="rank-meta">정왕동 · 고기 · 숯불 돼지갈비</div>
+            </div>
+          </li>
+          <li class="rank-row">
+            <span class="rank r3">3</span>
+            <div class="rank-body">
+              <div class="rank-name">○○칼국수 <em>(예시)</em></div>
+              <div class="rank-meta">배곧동 · 칼국수 · 손칼국수·보쌈</div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="biz-foot">
+          <span class="go">Top7 전체 보기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="biz-note">예시 업체명 · 실제 입점 업체로 교체</span>
+        </div>
+        <button class="card-hit" type="button" data-top7="food" aria-label="맛집 Top7 전체 순위 보기 — 7자리 모두 보기"></button>
+      </article>
+
+      <!-- 미용실 Top7 -->
+      <article class="card card-biz hair">
+        <div class="biz-top">
+          <span class="biz-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="#D6336C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="36" r="4.5"/><path d="M15.5 15.5 39 36"/><path d="M15.5 32.5 39 12"/><path d="M27 24l4.5 4"/></svg>
+          </span>
+          <div class="biz-title">
+            <h3>미용실 Top7</h3>
+            <span class="biz-sub">동네에서 소문난 미용실, 가격·후기까지</span>
+          </div>
+          <button class="biz-badge" type="button" data-inquiry data-type="미용실"><i aria-hidden="true"></i>입점 문의</button>
+        </div>
+
+        <ol class="rank-list" aria-label="미용실 Top7 예시 순위 1~3위">
+          <li class="rank-row">
+            <span class="rank r1">1</span>
+            <div class="rank-body">
+              <div class="rank-name">○○미용실 <em>(예시)</em></div>
+              <div class="rank-meta">능곡동 · 커트·펌 · 예약제 1인 살롱</div>
+            </div>
+          </li>
+          <li class="rank-row">
+            <span class="rank r2">2</span>
+            <div class="rank-body">
+              <div class="rank-name">○○헤어 <em>(예시)</em></div>
+              <div class="rank-meta">정왕동 · 염색 · 컬러·탈색 전문</div>
+            </div>
+          </li>
+          <li class="rank-row">
+            <span class="rank r3">3</span>
+            <div class="rank-body">
+              <div class="rank-name">○○헤어살롱 <em>(예시)</em></div>
+              <div class="rank-meta">배곧동 · 네일·펌 · 예약 가능한 동네 샵</div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="biz-foot">
+          <span class="go">Top7 전체 보기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+          <span class="biz-note">예시 업체명 · 실제 입점 업체로 교체</span>
+        </div>
+        <button class="card-hit" type="button" data-top7="hair" aria-label="미용실 Top7 전체 순위 보기 — 7자리 모두 보기"></button>
+      </article>
+    </section>
+
+    <!-- ============ 알아두면 좋은 정보 Top6 ============ -->
+    <section class="info" aria-labelledby="infoTitle">
+      <div class="sec-head">
+        <h2 id="infoTitle">알아두면 좋은 정보 Top6</h2>
+        <span>놓치면 아쉬운 시흥 생활 정보</span>
+        <button class="sec-head__link" type="button" data-archive-open>전체 보기 →</button>
+      </div>
+      <div class="info-card">
+        <a class="info-row" href="neunggok-parking-map.html">
+          <span class="num">01</span>
+          <span class="ic c1" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E0601F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M6.5 10.8V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5.2"/></svg>
+          </span>
+          <span class="info-text"><strong>CCTV · 능곡동 주정차 CCTV 지도</strong><span>단속 걱정 없는 자리, 지도에서 바로 확인</span></span>
+        </a>
+        <a class="info-row info-row--bike" href="bike-map.html">
+          <span class="num">02</span>
+          <span class="ic c6" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F8F88" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16 9.5 8h5.2L18 16"/><path d="M9.5 8h5"/><path d="M12 16h3"/></svg>
+          </span>
+          <span class="info-text"><strong>자전거여행 · 시흥시청역→갯곡 4.3km 하천 코스 <em class="tip-badge">추천</em></strong><span>장현천·보통천 자전거길 따라 갯골까지, 약 16분</span></span>
+        </a>
+        <a class="info-row" href="pet-map.html">
+          <span class="num">03</span>
+          <span class="ic c2" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#16A05F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6l6 3 6-3-6-3Z"/><path d="m3 12 6 3 6-3"/><path d="m3 18 6 3 6-3"/><path d="m15 6 6 3v9l-6 3"/></svg>
+          </span>
+          <span class="info-text"><strong>산책지도 · 반려동물 동반 산책·카페 지도</strong><span>뭉이와 같이 갈 수 있는 시흥 산책 코스</span></span>
+        </a>
+        <button class="info-row" type="button" data-open="n-bus">
+          <span class="num">04</span>
+          <span class="ic c3" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D98A14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 10h16"/><circle cx="8" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/><path d="M8 7h3"/></svg>
+          </span>
+          <span class="info-text"><strong>버스노선 · 31·31-3·61번 노선 개편</strong><span>바뀐 정류장과 시간표를 한눈에</span></span>
+        </button>
+        <button class="info-row" type="button" data-open="n-siru">
+          <span class="num">05</span>
+          <span class="ic c4" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0"/><path d="M4 11v3a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Z"/><path d="M20 11v3a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2Z"/><path d="M18 16v1a3 3 0 0 1-3 3h-3"/></svg>
+          </span>
+          <span class="info-text"><strong>시흥시 소식 · 시흥화폐 시루 2027 개편 <em class="tip-badge">꿀팁</em></strong><span>오늘부터 할인 한도·충전 시간이 바뀌어요</span></span>
+        </button>
+        <button class="info-row" type="button" data-open="c-best5">
+          <span class="num">06</span>
+          <span class="ic c5" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+          </span>
+          <span class="info-text"><strong>해돋이·나들이 · 2027 시흥·안산 해돋이 BEST 5</strong><span>새해 일출 명소와 나들이 코스 모음</span></span>
+        </button>
       </div>
     </section>
 
-    <!-- ============ 광고 자리 ① (상단) ============ -->
-    <div class="container ad-wrap" data-ad-wrap>
-      <div class="ad-slot" data-ad-position="top" role="complementary" aria-label="광고 영역">
-        <span class="ad-slot__tag">광고</span>
-        <span class="ad-slot__title">Google AdSense 연결 예정 · 상단 배너</span>
-        <span class="ad-slot__sub">승인 후 <code>config.js</code>의 <code>ca-pub-…</code>·<code>data-ad-slot</code> 값을 바꾸면 이 자리에 광고가 나옵니다.</span>
-        <!--
-          AdSense 코드 ① (상단 배너): 승인 후 아래 주석을 풀고 config.js 값으로 바꾸세요.
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        -->
+    <!-- ============ 전체 콘텐츠 (접힘 보관함 · 검색하면 자동으로 열림) ============ -->
+    <section class="archive" id="archive" aria-labelledby="archiveTitle">
+      <div class="sec-head">
+        <h2 id="archiveTitle">전체 콘텐츠 <span>새 글·영상·앱 21편 모아보기</span></h2>
+        <button class="archive__toggle" type="button" id="archiveToggle" aria-expanded="false" aria-controls="archiveBody">전체 보기 →</button>
       </div>
-    </div>
 
-    <!-- ============ 콘텐츠 목록 ============ -->
-    <section class="container feed" id="feed" aria-labelledby="feedTitle">
-      <div class="section-head">
-        <div>
-          <p class="kicker">둘러보기</p>
-          <h2 class="section-title" id="feedTitle">우리동네 라운지</h2>
+      <div class="archive__body" id="archiveBody" hidden>
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="카테고리 필터"></div>
+
+        <div class="pets-spot" id="petsSpotlight" hidden>
+          <span class="pets-spot__emoji" aria-hidden="true">🐶</span>
+          <div class="pets-spot__text">
+            <strong>우리동네 댕냥자랑 — 동네 반려동물 자랑방</strong>
+            <span>동네 반려견·반려묘 사진을 올리고 함께 구경하는 우리 동네 피드예요. 사진 피드, 이달의 TOP 7, 글쓰기까지 바로 이용해 보세요.</span>
+            <span class="pets-spot__hint">무료 서버 특성상 처음 접속 시 깨어나는 데 약 30~50초 걸릴 수 있어요.</span>
+          </div>
+          <div class="pets-spot__actions">
+            <a class="btn btn--primary btn--sm" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 동네 반려동물 자랑방 열기 (피드·TOP 7·글쓰기) <span aria-hidden="true">↗</span></a>
+            <button class="btn btn--ghost btn--sm" type="button" data-open="a-pet">앱 소개 보기</button>
+          </div>
         </div>
-        <p class="section-desc">반려동물 자랑부터 시흥 소식, AI 창작과 직접 만든 앱까지 한 번에 둘러보세요. 카드를 누르면 자세한 이야기가 열립니다.</p>
-      </div>
 
-      <div class="tabs" id="categoryTabs" role="tablist" aria-label="카테고리 필터"></div>
-
-      <div class="pets-spot" id="petsSpotlight" hidden>
-        <span class="pets-spot__emoji" aria-hidden="true">🐶</span>
-        <div class="pets-spot__text">
-          <strong>우리동네 댕냥자랑 — 동네 반려동물 자랑방</strong>
-          <span>동네 반려견·반려묘 사진을 올리고 함께 구경하는 우리 동네 피드예요. 사진 피드, 이달의 TOP 7, 글쓰기까지 바로 이용해 보세요.</span>
-          <span class="pets-spot__hint">무료 서버 특성상 처음 접속 시 깨어나는 데 약 30~50초 걸릴 수 있어요.</span>
+        <div class="feed-meta">
+          <p id="resultCount" aria-live="polite">전체 <strong>0</strong>편</p>
+          <button class="link-btn" type="button" id="resetFilter" hidden>필터 초기화 ✕</button>
         </div>
-        <div class="pets-spot__actions">
-          <a class="btn btn--primary btn--sm" href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 동네 반려동물 자랑방 열기 (피드·TOP 7·글쓰기) <span class="ext-arrow" aria-hidden="true">↗</span></a>
-          <button class="btn btn--ghost btn--sm" type="button" data-open="a-pet">앱 소개 보기</button>
+
+        <div class="grid" id="cardGrid"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <span class="empty__emoji" aria-hidden="true">🔍</span>
+          <strong class="empty__title">검색 결과가 없어요</strong>
+          <p class="empty__desc">다른 낱말로 찾아보거나, 검색어와 카테고리 필터를 지워 보세요.</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="emptyReset">전체 보기로 돌아가기</button>
         </div>
-      </div>
-
-      <div class="feed__meta">
-        <p id="resultCount" aria-live="polite">전체 <strong>0</strong>편</p>
-        <button class="link-btn" type="button" id="resetFilter" hidden>필터 초기화 ✕</button>
-      </div>
-
-      <div class="grid" id="cardGrid"></div>
-
-      <div class="empty" id="emptyState" hidden>
-        <span class="empty__emoji" aria-hidden="true">🔍</span>
-        <strong class="empty__title">검색 결과가 없어요</strong>
-        <p class="empty__desc">다른 낱말로 찾아보거나, 검색어와 카테고리 필터를 지워 보세요.</p>
-        <button class="btn btn--ghost btn--sm" type="button" id="emptyReset">전체 보기로 돌아가기</button>
       </div>
     </section>
 
-    <!-- ============ 광고 자리 ② (중간) ============ -->
-    <div class="container ad-wrap" data-ad-wrap>
-      <div class="ad-slot" data-ad-position="mid" role="complementary" aria-label="광고 영역">
-        <span class="ad-slot__tag">광고</span>
-        <span class="ad-slot__title">Google AdSense 연결 예정 · 중간 배너</span>
-        <span class="ad-slot__sub">글을 다 읽은 방문자가 가장 많이 보는 자리입니다.</span>
-        <!--
-          AdSense 코드 ② (중간 배너): 승인 후 아래 주석을 풀고 config.js 값으로 바꾸세요.
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        -->
+    <!-- ============ 우리동네 자유게시판 ============ -->
+    <section class="board" id="board" aria-labelledby="boardTitle">
+      <div class="sec-head">
+        <h2 id="boardTitle">우리동네 자유게시판 <span>동네 팁 · 맛집 추천 · 미용실 후기 · 인사</span></h2>
+        <button class="board__write" type="button" data-board-focus>✏️ 자유롭게 글쓰기</button>
       </div>
-    </div>
 
-    <!-- ============ 수익화 라운지 ============ -->
-    <section class="container money" id="money" aria-labelledby="moneyTitle">
-      <div class="section-head section-head--money">
-        <div>
-          <p class="kicker">수익화 라운지</p>
-          <h2 class="section-title" id="moneyTitle">좋은 콘텐츠가 수익이 되는 4가지 길</h2>
-          <p class="section-desc">광고·제휴·지역 배너·후원 자리를 미리 만들어 두었어요. 지금은 예시 상태이고, 주소와 코드만 바꾸면 바로 켜집니다.</p>
+      <div class="board-card">
+        <form class="bpost" id="boardForm" novalidate>
+          <div class="bpost__row">
+            <label class="inq__field"><span>닉네임</span>
+              <input type="text" id="bNick" name="nick" maxlength="20" placeholder="예) 능곡동 뭉이집사" autocomplete="off">
+            </label>
+            <label class="inq__field"><span>말머리</span>
+              <select id="bTopic" name="topic">
+                <option value="자유">자유</option>
+                <option value="맛집추천">맛집추천</option>
+                <option value="미용실후기">미용실후기</option>
+                <option value="정보">정보</option>
+              </select>
+            </label>
+          </div>
+          <label class="inq__field"><span>내용</span>
+            <textarea id="bBody" name="body" rows="3" maxlength="500" placeholder="동네에서 알게 된 팁, 가 본 맛집·미용실 후기, 뭉이 자랑, 인사 말씀을 편하게 남겨 주세요."></textarea>
+          </label>
+          <div class="bpost__actions">
+            <button class="btn btn--primary" type="submit">등록</button>
+            <button class="btn btn--ghost" type="button" id="boardClear">입력 지우기</button>
+            <span class="bpost__count" id="bCount" aria-live="polite">0 / 500</span>
+          </div>
+        </form>
+
+        <p class="board-note" id="boardNote">⚠️ 현재 작성 글은 <b>이 기기에만 임시 저장</b>됩니다 · 전체 이웃 공유용 서버는 곧 연결 예정</p>
+
+        <div class="board-list-head">
+          <strong id="boardCountLabel">이 기기에 저장된 글 0개</strong>
+          <span>마음에 드는 글은 <b>공유·복사</b>로 카카오톡·문자에 바로 보낼 수 있어요.</span>
         </div>
+        <div class="board-list" id="boardList" aria-live="polite"></div>
+        <div class="board-empty" id="boardEmpty">
+          <span aria-hidden="true">📝</span>
+          <p>아직 남긴 글이 없어요. 첫 글을 남겨 보세요 — 동네 산책 코스, 맛집 추천, 인사 모두 좋아요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 수익화 라운지 (접힘 · 관리자용 안내) ============ -->
+    <details class="money" id="money">
+      <summary class="money__summary">
+        <span class="money__badge">수익화 라운지</span>
+        <span class="money__title">광고·제휴·후원 자리 안내</span>
+        <span class="money__sub">AdSense · 쿠팡 파트너스 · 지역 배너 · 후원</span>
+        <span class="money__chev" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="money__body">
         <div class="money-tools">
+          <p class="money__lede">광고·제휴·지역 배너·후원 자리를 미리 만들어 두었어요. 지금은 예시 상태이고, 주소와 코드만 바꾸면 바로 켜집니다.</p>
           <label class="switch" for="moneyToggle">
             <input type="checkbox" id="moneyToggle" checked>
             <span class="switch__track" aria-hidden="true"></span>
             <span class="switch__label" id="moneyToggleLabel">광고·수익화 슬롯 ON</span>
           </label>
         </div>
-      </div>
 
-      <p class="money-off-note" id="moneyOffNote" hidden>🔕 광고·수익화 슬롯이 꺼져 있어요. 지금은 방문자에게 광고 자리와 제휴·후원 카드가 보이지 않습니다.</p>
+        <p class="money-off-note" id="moneyOffNote" hidden>🔕 광고·수익화 슬롯이 꺼져 있어요. 지금은 방문자에게 광고 자리와 제휴·후원 카드가 보이지 않습니다.</p>
 
-      <div class="money-grid" id="moneyGrid">
-        <!-- 01 AdSense -->
-        <article class="money-card money-card--adsense" data-money-card="adsense">
-          <div class="money-card__head">
-            <span class="money-card__num">01</span>
-            <span class="money-card__icon" aria-hidden="true">📈</span>
-          </div>
-          <h3 class="money-card__title">Google AdSense <span class="money-card__tag">상단 · 중간 · 하단 3곳</span></h3>
-          <p class="money-card__desc">글이 20~30편 쌓이면 Google AdSense에 신청합니다. 승인 후 <code>ca-pub-…</code>와 <code>data-ad-slot</code> 값만 바꾸면 위·중간·아래 광고 자리에 실제 광고가 자동으로 붙습니다.</p>
-          <ul class="slot-list">
-            <li><span class="slot-list__n">①</span> 상단 배너 <em>대표작 아래</em></li>
-            <li><span class="slot-list__n">②</span> 중간 배너 <em>콘텐츠 목록 아래</em></li>
-            <li><span class="slot-list__n">③</span> 하단 배너 <em>푸터 위</em></li>
-          </ul>
-          <p class="admin-note">💡 <code>index.html</code>의 “AdSense 코드 ①·②·③” 주석을 풀고, <code>&lt;head&gt;</code>에 AdSense 스크립트를 넣으면 연결 끝. 자세한 순서는 아래 <strong>관리자 팁</strong>에 있어요.</p>
-        </article>
-
-        <!-- 02 추천 아이템 (제휴) -->
-        <article class="money-card money-card--affiliate" data-money-card="affiliate" data-money-live>
-          <div class="money-card__head">
-            <span class="money-card__num">02</span>
-            <span class="money-card__icon" aria-hidden="true">🛍</span>
-          </div>
-          <h3 class="money-card__title">추천 아이템 <span class="money-card__tag">쿠팡 파트너스 자리</span></h3>
-          <p class="money-card__desc">직접 비교해 본 골프장갑·겨울 방한용품·나들이 준비물 3가지를 소개합니다. 상품 링크를 연결하면 구매가 이뤄질 때 일정액의 수수료가 발생해요.</p>
-          <div class="affiliate-list" id="affiliateList"></div>
-          <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
-          <p class="admin-note">💡 <code>data.js</code>의 <code>picks</code> 항목에 있는 <code>links</code>에 실제 쿠팡 파트너스 링크를 넣으면 카드와 이 목록이 함께 연결됩니다.</p>
-        </article>
-
-        <!-- 03 지역 홍보 배너 / 협찬 -->
-        <article class="money-card money-card--sponsor" data-money-card="sponsor" data-money-live>
-          <div class="money-card__head">
-            <span class="money-card__num">03</span>
-            <span class="money-card__icon" aria-hidden="true">🏪</span>
-          </div>
-          <h3 class="money-card__title">시흥 지역 홍보 배너 <span class="money-card__tag">소상공인 · 카페 · 업체</span></h3>
-          <p class="money-card__desc">시흥 지역 소상공인·카페·업체의 월간 배너 자리입니다. 협찬·제휴 문의 버튼은 이메일 주소가 등록되면 바로 열립니다.</p>
-          <div class="banner-mock" aria-hidden="true">
-            <span class="banner-mock__label">SPONSOR · 시흥</span>
-            <strong>여기에 우리 가게 배너가 들어갑니다</strong>
-            <span>월간 배너 자리 · 728×120 (모바일 320×100)</span>
-          </div>
-          <button class="btn btn--primary" type="button" data-inquiry>
-            ✉️ 협찬·제휴 문의 <span class="btn__sub" data-contact-label>이메일 문의 준비 중</span>
-          </button>
-          <p class="admin-note">💡 <code>config.js</code> → <code>contact.email</code>에 실제 주소를 넣으면 <code>mailto:</code> 문의 링크가 됩니다.</p>
-        </article>
-
-        <!-- 04 후원 / 디지털 콘텐츠 -->
-        <article class="money-card money-card--support" data-money-card="support" data-money-live>
-          <div class="money-card__head">
-            <span class="money-card__num">04</span>
-            <span class="money-card__icon" aria-hidden="true">☕</span>
-          </div>
-          <h3 class="money-card__title">커피 한 잔 후원 <span class="money-card__tag">디지털 콘텐츠 판매</span></h3>
-          <p class="money-card__desc">재미있게 보셨다면 커피 한 잔으로 응원해 주세요. 감성 BGM이나 전자책(이북)처럼 바로 받을 수 있는 디지털 콘텐츠를 파는 자리도 함께 열어 둘 수 있습니다.</p>
-          <div class="support-actions">
-            <button class="btn btn--ghost" type="button" data-placeholder="support">☕ 커피 한 잔 후원하기</button>
-            <button class="btn btn--ghost" type="button" data-placeholder="store">🎧 디지털 콘텐츠 · BGM / 이북</button>
-          </div>
-          <ul class="support-list">
-            <li>후원 — 토스뱅크·카카오페이 QR 또는 후원 페이지 링크</li>
-            <li>디지털 콘텐츠 — 감성 BGM, 웹소설 이북, 시흥 나들이 미니 지도</li>
-          </ul>
-          <p class="admin-note">💡 <code>config.js</code>의 <code>links.supportUrl</code>·<code>links.storeUrl</code>에 주소를 넣으면 버튼이 바로 연결됩니다.</p>
-        </article>
-      </div>
-
-      <!-- 관리자 팁 (접힘 카드) -->
-      <details class="admin-box" id="adminTips">
-        <summary>
-          <span class="admin-box__badge">관리자 팁</span>
-          <span class="admin-box__title">애드센스 승인 체크리스트 · 수익화 로드맵 보기</span>
-          <span class="admin-box__chev" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="admin-box__body">
-          <div class="admin-box__col">
-            <h3>✅ AdSense 신청 전 체크리스트</h3>
-            <ul class="check-list">
-              <li>개인정보처리방침 페이지가 있고, 모든 화면의 푸터에서 연결된다 <a href="privacy.html">(지금 페이지 보기)</a></li>
-              <li>사이트 소개·문의 방법이 보인다 — 협찬·제휴 문의 이메일을 <code>config.js</code>에 등록</li>
-              <li>고유 글이 20~30편 이상이다 <em>(지금 21편 — 시흥 소식·반려동물 자랑을 몇 편만 더!)</em></li>
-              <li>사람들이 실제로 검색하는 주제 — 시흥 해돋이, 버스 노선, 도서관, 반려동물 자랑</li>
-              <li>도박·성인·불법 키워드 없음, 저작권 지킨 이미지와 AI 생성 표시</li>
-              <li><code>sitemap.xml</code>·<code>robots.txt</code> 주소를 실제 배포 주소로 바꿈</li>
-              <li>스마트폰에서 메뉴·검색·상세 팝업이 잘 열리고 깨진 링크가 없음</li>
+        <div class="money-grid" id="moneyGrid">
+          <!-- 01 AdSense -->
+          <article class="money-card" data-money-card="adsense">
+            <div class="money-card__head">
+              <span class="money-card__num">01</span>
+              <span class="money-card__icon" aria-hidden="true">📈</span>
+            </div>
+            <h3 class="money-card__title">Google AdSense <span class="money-card__tag">상단 · 중간 · 하단 3곳</span></h3>
+            <p class="money-card__desc">글이 20~30편 쌓이면 Google AdSense에 신청합니다. 승인 후 <code>ca-pub-…</code>와 <code>data-ad-slot</code> 값만 바꾸면 광고 자리에 실제 광고가 자동으로 붙습니다.</p>
+            <ul class="slot-list">
+              <li><span class="slot-list__n">①</span> 상단 배너 <em>대표 카드 아래</em></li>
+              <li><span class="slot-list__n">②</span> 중간 배너 <em>콘텐츠 목록 아래</em></li>
+              <li><span class="slot-list__n">③</span> 하단 배너 <em>푸터 위</em></li>
             </ul>
+            <p class="admin-note">💡 <code>index.html</code> 아래 “AdSense 코드 ①·②·③” 주석을 풀고, <code>&lt;head&gt;</code>에 AdSense 스크립트를 넣으면 연결 끝.</p>
+          </article>
+
+          <!-- 02 추천 아이템 (제휴) -->
+          <article class="money-card" data-money-card="affiliate" data-money-live>
+            <div class="money-card__head">
+              <span class="money-card__num">02</span>
+              <span class="money-card__icon" aria-hidden="true">🛍</span>
+            </div>
+            <h3 class="money-card__title">추천 아이템 <span class="money-card__tag">쿠팡 파트너스 자리</span></h3>
+            <p class="money-card__desc">직접 비교해 본 골프장갑·겨울 방한용품·나들이 준비물 3가지를 소개합니다. 상품 링크를 연결하면 구매가 이뤄질 때 일정액의 수수료가 발생해요.</p>
+            <div class="affiliate-list" id="affiliateList"></div>
+            <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+            <p class="admin-note">💡 <code>data.js</code>의 <code>picks</code> 항목에 있는 <code>links</code>에 실제 쿠팡 파트너스 링크를 넣으면 카드와 이 목록이 함께 연결됩니다.</p>
+          </article>
+
+          <!-- 03 지역 홍보 배너 / 협찬 -->
+          <article class="money-card" data-money-card="sponsor" data-money-live>
+            <div class="money-card__head">
+              <span class="money-card__num">03</span>
+              <span class="money-card__icon" aria-hidden="true">🏪</span>
+            </div>
+            <h3 class="money-card__title">시흥 지역 홍보 배너 <span class="money-card__tag">소상공인 · 카페 · 업체</span></h3>
+            <p class="money-card__desc">시흥 지역 소상공인·카페·업체의 월간 배너 자리입니다. 협찬·제휴 문의 버튼은 이메일 주소가 등록되면 바로 열립니다.</p>
+            <div class="banner-mock" aria-hidden="true">
+              <span class="banner-mock__label">SPONSOR · 시흥</span>
+              <strong>여기에 우리 가게 배너가 들어갑니다</strong>
+              <span>월간 배너 자리 · 728×120 (모바일 320×100)</span>
+            </div>
+            <button class="btn btn--primary" type="button" data-inquiry>
+              ✉️ 협찬·제휴 문의 <span class="btn__sub" data-contact-label>이메일로 문의하기</span>
+            </button>
+            <p class="admin-note">💡 <code>config.js</code>의 <code>contactEmail</code>을 바꾸면 문의 받을 이메일이 한 줄로 바뀝니다.</p>
+          </article>
+
+          <!-- 04 후원 / 디지털 콘텐츠 -->
+          <article class="money-card" data-money-card="support" data-money-live>
+            <div class="money-card__head">
+              <span class="money-card__num">04</span>
+              <span class="money-card__icon" aria-hidden="true">☕</span>
+            </div>
+            <h3 class="money-card__title">커피 한 잔 후원 <span class="money-card__tag">디지털 콘텐츠 판매</span></h3>
+            <p class="money-card__desc">재미있게 보셨다면 커피 한 잔으로 응원해 주세요. 감성 BGM이나 전자책(이북)처럼 바로 받을 수 있는 디지털 콘텐츠를 파는 자리도 함께 열어 둘 수 있습니다.</p>
+            <div class="support-actions">
+              <button class="btn btn--ghost" type="button" data-placeholder="support">☕ 커피 한 잔 후원하기</button>
+              <button class="btn btn--ghost" type="button" data-placeholder="store">🎧 디지털 콘텐츠 · BGM / 이북</button>
+            </div>
+            <ul class="support-list">
+              <li>후원 — 토스뱅크·카카오페이 QR 또는 후원 페이지 링크</li>
+              <li>디지털 콘텐츠 — 감성 BGM, 웹소설 이북, 시흥 나들이 미니 지도</li>
+            </ul>
+            <p class="admin-note">💡 <code>config.js</code>의 <code>links.supportUrl</code>·<code>links.storeUrl</code>에 주소를 넣으면 버튼이 바로 연결됩니다.</p>
+          </article>
+        </div>
+
+        <!-- 관리자 팁 (접힘) -->
+        <details class="admin-box" id="adminTips">
+          <summary>
+            <span class="admin-box__badge">관리자 팁</span>
+            <span class="admin-box__title">애드센스 승인 체크리스트 · 수익화 로드맵 보기</span>
+            <span class="admin-box__chev" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="admin-box__body">
+            <div class="admin-box__col">
+              <h3>✅ AdSense 신청 전 체크리스트</h3>
+              <ul class="check-list">
+                <li>개인정보처리방침 페이지가 있고, 모든 화면의 푸터에서 연결된다 <a href="privacy.html">(지금 페이지 보기)</a></li>
+                <li>사이트 소개·문의 방법이 보인다 — <code>config.js</code>의 <code>contactEmail</code> 등록됨</li>
+                <li>고유 글이 20~30편 이상이다 <em>(지금 21편 — 시흥 소식·반려동물 자랑을 몇 편만 더!)</em></li>
+                <li>사람들이 실제로 검색하는 주제 — 시흥 해돋이, 버스 노선, 도서관, 반려동물 자랑</li>
+                <li>도박·성인·불법 키워드 없음, 저작권 지킨 이미지와 AI 생성 표시</li>
+                <li><code>sitemap.xml</code>·<code>robots.txt</code> 주소를 실제 배포 주소로 바꿈</li>
+                <li>스마트폰에서 메뉴·검색·상세 팝업이 잘 열리고 깨진 링크가 없음</li>
+              </ul>
+            </div>
+            <div class="admin-box__col">
+              <h3>🗺 수익화 로드맵</h3>
+              <ol class="roadmap">
+                <li><strong>지금</strong><span>21편의 콘텐츠를 한 곳에 모았어요. 유튜브·시흥 소식·반려동물 자랑을 조금씩 더해 25~30편을 채워요.</span></li>
+                <li><strong>다음</strong><span>AdSense 신청 → 승인되면 <code>index.html</code>의 주석 코드 3곳에 본인 <code>ca-pub-…</code>·<code>data-ad-slot</code> 값을 넣어요.</span></li>
+                <li><strong>그다음</strong><span>쿠팡 파트너스 승인 → 추천 아이템 3개의 <code>links</code>에 실제 링크를 연결해요. 공정위 문구는 이미 들어 있어요.</span></li>
+                <li><strong>나중에</strong><span>방문자가 늘면 시흥 지역 배너(월정액), 커피 한 잔 후원, BGM·이북 판매로 넓혀요.</span></li>
+              </ol>
+              <p class="admin-box__foot">모든 수익화 자리는 위 <strong>토글</strong>로 한 번에 켜고 끌 수 있어요. 끄면 방문자에게 광고·제휴·후원 자리가 보이지 않습니다.</p>
+            </div>
           </div>
-          <div class="admin-box__col">
-            <h3>🗺 수익화 로드맵</h3>
-            <ol class="roadmap">
-              <li><strong>지금</strong><span>21편의 콘텐츠를 한 곳에 모았어요. 유튜브·시흥 소식·반려동물 자랑을 조금씩 더해 25~30편을 채워요.</span></li>
-              <li><strong>다음</strong><span>AdSense 신청 → 승인되면 <code>index.html</code>의 주석 코드 3곳에 본인 <code>ca-pub-…</code>·<code>data-ad-slot</code> 값을 넣어요.</span></li>
-              <li><strong>그다음</strong><span>쿠팡 파트너스 승인 → 추천 아이템 3개의 <code>links</code>에 실제 링크를 연결해요. 공정위 문구는 이미 들어 있어요.</span></li>
-              <li><strong>나중에</strong><span>방문자가 늘면 시흥 지역 배너(월정액), 커피 한 잔 후원, BGM·이북 판매로 넓혀요.</span></li>
-            </ol>
-            <p class="admin-box__foot">모든 수익화 자리는 이 화면 오른쪽 위 <strong>토글</strong>로 한 번에 켜고 끌 수 있어요. 끄면 방문자에게 광고·제휴·후원 자리가 보이지 않습니다.</p>
+        </details>
+
+        <!-- 광고 자리 ① (상단) -->
+        <div class="ad-wrap" data-ad-wrap>
+          <div class="ad-slot" data-ad-position="top" role="complementary" aria-label="광고 영역">
+            <span class="ad-slot__tag">광고</span>
+            <span class="ad-slot__title">Google AdSense 연결 예정 · 상단 배너</span>
+            <span class="ad-slot__sub">승인 후 <code>config.js</code>의 <code>ca-pub-…</code>·<code>data-ad-slot</code> 값을 바꾸면 이 자리에 광고가 나옵니다.</span>
+            <!--
+              AdSense 코드 ① (상단 배너): 승인 후 아래 주석을 풀고 config.js 값으로 바꾸세요.
+              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
           </div>
         </div>
-      </details>
-    </section>
 
-    <!-- ============ 광고 자리 ③ (하단) ============ -->
-    <div class="container ad-wrap ad-wrap--last" data-ad-wrap>
-      <div class="ad-slot" data-ad-position="bottom" role="complementary" aria-label="광고 영역">
-        <span class="ad-slot__tag">광고</span>
-        <span class="ad-slot__title">Google AdSense 연결 예정 · 하단 배너</span>
-        <span class="ad-slot__sub">푸터 바로 위, 마지막으로 한 번 더 노출되는 자리입니다.</span>
-        <!--
-          AdSense 코드 ③ (하단 배너): 승인 후 아래 주석을 풀고 config.js 값으로 바꾸세요.
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        -->
+        <!-- 광고 자리 ② (중간) -->
+        <div class="ad-wrap" data-ad-wrap>
+          <div class="ad-slot" data-ad-position="mid" role="complementary" aria-label="광고 영역">
+            <span class="ad-slot__tag">광고</span>
+            <span class="ad-slot__title">Google AdSense 연결 예정 · 중간 배너</span>
+            <span class="ad-slot__sub">글을 다 읽은 방문자가 가장 많이 보는 자리입니다.</span>
+            <!--
+              AdSense 코드 ② (중간 배너): 승인 후 아래 주석을 풀고 config.js 값으로 바꾸세요.
+              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+          </div>
+        </div>
+
+        <!-- 광고 자리 ③ (하단) -->
+        <div class="ad-wrap" data-ad-wrap>
+          <div class="ad-slot" data-ad-position="bottom" role="complementary" aria-label="광고 영역">
+            <span class="ad-slot__tag">광고</span>
+            <span class="ad-slot__title">Google AdSense 연결 예정 · 하단 배너</span>
+            <span class="ad-slot__sub">푸터 바로 위, 마지막으로 한 번 더 노출되는 자리입니다.</span>
+            <!--
+              AdSense 코드 ③ (하단 배너): 승인 후 아래 주석을 풀고 config.js 값으로 바꾸세요.
+              <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            -->
+          </div>
+        </div>
       </div>
-    </div>
+    </details>
   </main>
 
   <!-- ============ 푸터 ============ -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand brand--foot" href="#top" aria-label="맨 위로">
-            <span class="brand__mark" aria-hidden="true"><img src="assets/favicon.svg" alt="" width="38" height="38"></span>
-            <span class="brand__name" data-brand-name>시흥 뭉이네 라운지</span>
-          </a>
-          <p data-brand-tagline>반려동물 자랑 · 시흥 소식 · 우리동네</p>
-          <a class="footer-cta" data-youtube-channel href="https://www.youtube.com/channel/UCSE9wcmRwqWPL8ZUCIkg80w/shorts" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널 「뿌꾸」에서 더 보기</a>
-        </div>
-        <div class="footer-col">
-          <h4>둘러보기</h4>
-          <a href="https://pet-town-server.onrender.com" target="_blank" rel="noopener" data-pet-town>🐾 반려동물 자랑 <span class="ext-arrow" aria-hidden="true">↗</span></a>
-          <a href="#feed" data-tab-link="siheung">📍 시흥 소식</a>
-          <a href="#feed" data-tab-link="creative">🎬 AI 창작</a>
-          <a href="#feed" data-tab-link="apps">📱 만든 앱</a>
-          <a href="#feed" data-tab-link="picks">🛍 추천 아이템</a>
-          <a href="neunggok-parking-map.html">🗺️ 능곡동 주정차 CCTV 지도</a>
-          <a href="pet-map.html">🐕 반려동물 동반 산책·카페 지도</a>
-        </div>
-        <div class="footer-col">
-          <h4>안내</h4>
-          <a href="#money">💰 수익화·협찬 안내</a>
-          <a href="privacy.html">🔒 개인정보처리방침</a>
-          <a data-youtube-playlist href="https://www.youtube.com/playlist?list=PLZWrK6kxpkwY" target="_blank" rel="noopener noreferrer">🐱 뭉이 시리즈 재생목록</a>
-        </div>
+  <footer class="site-foot">
+    <div class="container foot-row">
+      <div class="foot-brand">
+        <span>© 2027 <b data-brand-name>시흥 뭉이네 라운지</b> · 반려동물 자랑 · 시흥 소식 · 우리동네 생활 정보</span>
+        <span class="foot-visit" data-visit-counter hidden title="익명 누적 방문 수 · 쿠키 없음">방문 <span data-visit-count>0</span>회</span>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 시흥 뭉이네 라운지. 이 사이트의 글·영상·이미지는 모두 직접 만들거나 AI 도구로 제작한 창작물입니다.<br>
-        일부 링크는 쿠팡 파트너스 등 제휴 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
-        <p class="footer-note">AI 생성 콘텐츠가 포함되어 있습니다 · <a href="privacy.html">개인정보처리방침</a> · <span data-visit-counter hidden title="익명 누적 방문 수 · 쿠키 없음">방문 <span data-visit-count>0</span>회</span></p>
-      </div>
+      <nav class="foot-links" aria-label="사이트 안내">
+        <a href="bike-map.html">🚲 자전거여행</a>
+        <a href="#board">✏️ 자유게시판</a>
+        <a href="pet-map.html">산책지도</a>
+        <a href="neunggok-parking-map.html">CCTV 지도</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a data-youtube-channel href="https://www.youtube.com/channel/UCSE9wcmRwqWPL8ZUCIkg80w/shorts" target="_blank" rel="noopener noreferrer">유튜브 「뿌꾸」</a>
+        <button class="foot-inquiry" type="button" data-share-page>🔗 공유하기</button>
+        <button class="foot-inquiry" type="button" data-inquiry>광고·입점 문의하기 →</button>
+      </nav>
     </div>
   </footer>
 
-  <!-- ============ 상세 모달 ============ -->
+  <!-- ============ 카드 상세 모달 ============ -->
   <dialog class="modal" id="detailModal" aria-labelledby="modalTitle">
     <button class="modal__close" type="button" data-modal-close aria-label="닫기">✕</button>
     <div class="modal__content" id="modalContent"></div>
   </dialog>
+
+  <!-- ============ 패널 모달 (오늘도 안녕 · Top7 · 광고·입점 문의) ============ -->
+  <dialog class="modal modal--panel" id="panelModal" aria-labelledby="panelTitle">
+    <button class="modal__close" type="button" data-modal-close aria-label="닫기">✕</button>
+    <div class="modal__content modal__content--panel" id="panelContent"></div>
+  </dialog>
+
+  <!-- 오늘도 안녕 패널 템플릿 -->
+  <template id="tpl-todayhi">
+    <div class="panel panel--today">
+      <div class="today-hero">
+        <span class="today-hero__ring">
+          <picture>
+            <source type="image/webp" srcset="assets/today-hi/hero-heart.webp">
+            <img src="assets/today-hi/hero-heart.png" alt="은색 링 위에 빛나는 하트 버튼 — 오늘도 안녕" width="512" height="512">
+          </picture>
+        </span>
+        <div class="today-hero__text">
+          <span class="today-hero__tag">직접 만든 앱 · v1.1.1</span>
+          <h2 id="panelTitle">오늘도 안녕</h2>
+          <p>하트를 한 번 누르면 두 사람의 오늘 안부가 색으로 바뀌어요. 멀리 계신 가족과 매일 안부를 나눠요.</p>
+        </div>
+      </div>
+
+      <div class="panel__body">
+        <div class="panel__actions">
+          <a class="btn btn--primary" href="assets/today-hi/today-hi-v1.1.1.apk" download data-hit-key="today-hi-dl">⬇ 안드로이드 APK 다운로드 (v1.1.1 · 약 625KB)</a>
+          <a class="btn btn--ghost" href="https://today-hi-server.onrender.com" target="_blank" rel="noopener noreferrer" data-hit-key="today-hi-dl">📱 아이폰·웹에서 바로 쓰기 ↗</a>
+          <a class="btn btn--ghost" href="assets/today-hi/today-hi-manual-v1.1.1.pdf" target="_blank" rel="noopener noreferrer">📄 사용설명서 1장 보기 (PDF) ↗</a>
+        </div>
+
+        <ul class="today-points">
+          <li><b>안드로이드</b> — APK를 내려받아 설치. ‘출처를 알 수 없는 앱’ 경고가 뜨면 허용 후 설치해 주세요.</li>
+          <li><b>아이폰</b> — Safari에서 주소를 열고 공유(↑) → 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</li>
+          <li><b>하루 한 번</b> 내 오늘 상태를 색으로 골라 전하고, 초대받은 사람끼리만 서로의 안부 색을 볼 수 있어요.</li>
+          <li>무료 서버를 쓰기 때문에 첫 접속 때 서버가 깨어나는 데 수십 초 걸릴 수 있어요.</li>
+        </ul>
+
+        <figure class="today-manual">
+          <a href="assets/today-hi/today-hi-manual-v1.1.1.pdf" target="_blank" rel="noopener noreferrer">
+            <img src="assets/today-hi/today-hi-manual-v1.1.1.png" alt="「오늘도 안녕」 v1.1.1 가족 사용설명서 1장 — 앱 설치하기, 두 사람 연결하기, 매일 한 번 하트 누르기, 아이콘·설정·문제 해결" loading="lazy" decoding="async">
+          </a>
+          <figcaption>가족 사용설명서 1장 (v1.1.1) — 이미지를 누르면 PDF로 열려요.</figcaption>
+        </figure>
+
+        <p class="panel__note">매일 안부를 나누는 도우미예요. 의료·응급(119) 신고를 대신하지 않아요. 초대 코드는 각자 앱에서 만들어 서로에게 직접 알려 주세요.</p>
+      </div>
+    </div>
+  </template>
+
+  <!-- 광고·입점 문의 패널 템플릿 -->
+  <template id="tpl-inquiry">
+    <div class="panel panel--inquiry">
+      <div class="panel__head">
+        <span class="panel__badge">광고 · 입점 문의</span>
+        <h2 id="panelTitle">광고·입점 문의</h2>
+        <p>우리 동네 가게를 라운지에 소개해 드려요. 아래 내용을 적고 <b>이메일로 문의 보내기</b>를 누르거나, <b>문의 내용 복사하기</b>로 복사해 전해 주세요.</p>
+      </div>
+
+      <form class="inq" id="inquiryForm" novalidate>
+        <div class="inq__row">
+          <label class="inq__field"><span>가게 이름</span>
+            <input type="text" name="shop" id="inqShop" placeholder="예) 뭉이네 분식" maxlength="60" autocomplete="off">
+          </label>
+          <label class="inq__field"><span>업종</span>
+            <select name="type" id="inqType">
+              <option value="맛집">맛집</option>
+              <option value="미용실">미용실</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+        </div>
+        <div class="inq__row">
+          <label class="inq__field"><span>동네</span>
+            <input type="text" name="town" id="inqTown" placeholder="예) 시흥시 장현동" maxlength="60" autocomplete="off">
+          </label>
+          <label class="inq__field"><span>연락처 · 이메일</span>
+            <input type="text" name="contact" id="inqContact" placeholder="전화번호 또는 이메일" maxlength="80" autocomplete="off">
+          </label>
+        </div>
+        <label class="inq__field"><span>문의 내용</span>
+          <textarea name="message" id="inqMessage" rows="4" maxlength="600" placeholder="어떤 홍보를 원하시는지 편하게 적어 주세요. (예: 맛집 Top7 입점, 배너 광고 위치·기간)"></textarea>
+        </label>
+      </form>
+
+      <div class="panel__actions">
+        <button class="btn btn--primary" type="button" data-inquiry-mail>✉️ 이메일로 문의 보내기</button>
+        <button class="btn btn--ghost" type="button" data-inquiry-copy>📋 문의 내용 복사하기</button>
+        <a class="btn btn--kakao" data-kakao-link href="#" target="_blank" rel="noopener noreferrer" hidden>💬 카카오톡 오픈채팅으로 문의하기 ↗</a>
+        <button class="btn btn--ghost" type="button" data-panel-close>닫기</button>
+      </div>
+
+      <p class="panel__note" data-inquiry-note>현재 입점·광고 문의는 이메일로 접수 중이에요. (<a data-contact-email-link href="#"><span data-contact-email>lee6706511@gmail.com</span></a>)</p>
+    </div>
+  </template>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -365,9 +679,9 @@
     <p class="noscript-note">이 페이지의 카테고리 필터·검색·상세 보기는 자바스크립트를 켜면 사용할 수 있어요.</p>
   </noscript>
 
-  <script src="config.js?v=20261230b"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=20270101b"></script>
+  <script src="data.js?v=20270101b"></script>
+  <script src="app.js?v=20270101b"></script>
   <script src="visit-counter.js?v=20270101" data-visit-key="home"></script>
 </body>
 </html>

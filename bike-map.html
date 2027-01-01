@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>우리동네 자전거여행 — 시흥시청역→갯골생태공원 하천길 지도 — 시흥 뭉이네 라운지</title>
+  <meta name="description" content="시흥시청역에서 장현천·보통천 자전거길을 따라 시흥갯골생태공원까지 4.3km·약 16분, 하천 자전거 여행 코스 지도. 시흥능곡역·연꽃마을·관곡지·연꽃테마파크 연계 코스와 카카오·네이버 지도 길찾기.">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="author" content="시흥 뭉이네 라운지">
+  <link rel="canonical" href="https://lee6706511-crypto.github.io/siheung-moongi-lounge/bike-map.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="시흥 뭉이네 라운지">
+  <meta property="og:title" content="우리동네 자전거여행 — 시흥시청역→갯골생태공원 하천길 지도">
+  <meta property="og:description" content="시흥시청역 → 장현천 → 보통천 자전거길 → 시흥갯골생태공원 4.3km·약 16분 하천 자전거 여행 코스.">
+  <meta property="og:url" content="https://lee6706511-crypto.github.io/siheung-moongi-lounge/bike-map.html">
+  <meta property="og:image" content="https://lee6706511-crypto.github.io/siheung-moongi-lounge/assets/creative-gaetgol-snow.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+    :root {
+      --bg: #faf7f2;
+      --bg-soft: #f3eee6;
+      --surface: #ffffff;
+      --ink: #16213a;
+      --ink-soft: #3a4763;
+      --muted: #68718a;
+      --line: rgba(22, 33, 58, 0.1);
+      --line-strong: rgba(22, 33, 58, 0.18);
+      --accent: #f0643c;
+      --accent-ink: #c1441f;
+      --accent-soft: #fdeee7;
+      --red: #d93a30;
+      --red-soft: #fdecea;
+      --green: #1f8a5b;
+      --green-soft: #e6f6ee;
+      --green-ink: #145c3d;
+      --violet: #6a4bc4;
+      --violet-soft: #efeafd;
+      --violet-ink: #4a3291;
+      --font-sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+      --font-serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
+      --shadow-sm: 0 1px 2px rgba(22, 33, 58, 0.04), 0 10px 26px -16px rgba(22, 33, 58, 0.22);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 640px 460px at 78% 120px, rgba(240, 100, 60, 0.13), transparent 70%),
+        radial-gradient(ellipse 560px 420px at 10% 40px, rgba(47, 75, 155, 0.08), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    a { color: var(--accent-ink); }
+    button { font: inherit; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: saturate(1.5) blur(14px);
+      -webkit-backdrop-filter: saturate(1.5) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner {
+      width: min(1160px, 100% - 32px); margin: 0 auto; min-height: 62px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      color: var(--ink); font-weight: 700; font-size: 13.5px; text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .back:hover { background: var(--accent-soft); color: var(--accent-ink); border-color: rgba(240,100,60,.35); }
+    .topbar__title { font-family: var(--font-serif); font-weight: 900; font-size: 15.5px; letter-spacing: -.01em; color: var(--ink); }
+
+    .wrap { width: min(1160px, 100% - 32px); margin: 0 auto; padding-bottom: 30px; }
+
+    .hero { padding: 30px 0 6px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
+      font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: var(--accent-ink);
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      margin: 0; font-family: var(--font-serif); font-weight: 900;
+      font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; letter-spacing: -.02em;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lede { margin: 12px 0 0; max-width: 46em; color: var(--ink-soft); font-size: clamp(14.5px, 1.5vw, 16.5px); }
+    .lede strong { color: var(--ink); font-weight: 800; }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .stat {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat b { color: var(--ink); font-weight: 800; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+    .dot--red { background: var(--red); }
+    .dot--green { background: var(--green); }
+    .dot--violet { background: var(--violet); }
+
+    .notice {
+      margin: 14px 0 0; padding: 12px 15px; border-radius: 16px;
+      background: var(--accent-soft); border: 1px dashed rgba(240, 100, 60, 0.45);
+      color: #8a3a1e; font-size: 13.5px; line-height: 1.7; font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); padding: clamp(14px, 2vw, 22px); margin-top: 16px;
+      scroll-margin-top: 76px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 9px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--muted);
+      transition: all .18s ease; user-select: none;
+    }
+    .chip b { font-weight: 800; }
+    .chip:hover { border-color: var(--line-strong); color: var(--ink); }
+    .chip[data-filter="all"].is-on { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .chip[data-filter="all"].is-on b { color: #fff; }
+    .chip[data-filter="playground"].is-on { border-color: var(--red); background: var(--red-soft); color: #8f1d16; }
+    .chip[data-filter="park"].is-on { border-color: var(--green); background: var(--green-soft); color: var(--green-ink); }
+    .chip[data-filter="cafe"].is-on { border-color: var(--violet); background: var(--violet-soft); color: var(--violet-ink); }
+    .chips__hint { font-size: 12px; color: var(--muted); }
+
+    .map {
+      height: clamp(380px, 62vh, 560px);
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #e9eef5;
+      z-index: 1;
+    }
+    .map__note { margin: 9px 2px 0; font-size: 12px; color: var(--muted); }
+
+    .pin-wrap { background: none; border: none; }
+    .pin {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 15px; line-height: 1;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(22, 33, 58, 0.35);
+    }
+    .pin--red { background: var(--red); }
+    .pin--green { background: var(--green); }
+    .pin--violet { background: var(--violet); }
+    .pin.is-active { box-shadow: 0 0 0 3px rgba(240, 100, 60, 0.55), 0 4px 12px rgba(22, 33, 58, 0.35); }
+
+    .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: 0 18px 40px -20px rgba(22,33,58,.55); }
+    .leaflet-popup-content { margin: 14px 16px 14px; line-height: 1.5; }
+    .pop { font-family: var(--font-sans); color: var(--ink); }
+    .pop__cat {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 6px;
+    }
+    .pop__cat--red { background: var(--red-soft); color: #8f1d16; }
+    .pop__cat--green { background: var(--green-soft); color: var(--green-ink); }
+    .pop__cat--violet { background: var(--violet-soft); color: var(--violet-ink); }
+    .pop h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.35; }
+    .pop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12.5px; }
+    .pop dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+    .pop dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .pop__links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .pop__links a {
+      display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--line-strong); color: var(--ink); background: var(--bg);
+    }
+    .pop__links a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+
+    .criteria__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .criteria h2, .table-head h2, .sources h2 {
+      margin: 0 0 10px; font-family: var(--font-serif); font-weight: 900; letter-spacing: -.02em;
+      font-size: clamp(19px, 2.3vw, 24px);
+    }
+    .crit { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .crit li {
+      display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start;
+      padding: 11px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line);
+      font-size: 14px; color: var(--ink-soft);
+    }
+    .crit .ico { font-size: 19px; line-height: 1.2; text-align: center; }
+    .crit strong { color: var(--ink); font-weight: 800; display: block; margin-bottom: 2px; }
+    .crit .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .side-box {
+      padding: 14px 15px; border-radius: 16px; background: var(--accent-soft);
+      border: 1px solid rgba(240, 100, 60, 0.22); font-size: 13.5px; color: #6b2c16;
+    }
+    .side-box h3 { margin: 0 0 7px; font-size: 14.5px; font-weight: 800; color: var(--accent-ink); }
+    .side-box ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+    .side-box p { margin: 9px 0 0; font-size: 12.5px; color: #7a452f; }
+    .side-box .warn {
+      margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(193, 68, 31, 0.3);
+      font-size: 12.5px; color: #6b2c16;
+    }
+
+    .table-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+    .table-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .table-head .count { font-size: 13px; font-weight: 800; color: var(--accent-ink); margin-left: 6px; }
+    .table-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--line); }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13.5px; }
+    thead th {
+      text-align: left; font-weight: 800; font-size: 12.5px; color: var(--ink-soft);
+      background: var(--bg-soft); padding: 10px 12px; white-space: nowrap;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+    tbody tr { cursor: pointer; transition: background .15s; }
+    tbody tr:hover, tbody tr:focus-visible { background: var(--accent-soft); outline: none; }
+    tbody tr.is-active { background: var(--accent-soft); }
+    td.name { font-weight: 700; color: var(--ink); min-width: 150px; }
+    td.name small, td.addr small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 500; margin-top: 2px; }
+    td.addr { min-width: 190px; }
+    td.ops { min-width: 130px; }
+    td.info { min-width: 170px; }
+    td.links { white-space: nowrap; }
+    td.links a {
+      display: inline-block; margin: 0 4px 4px 0; padding: 4px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--line-strong); color: var(--ink); background: var(--bg);
+    }
+    td.links a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    }
+    .badge--red { background: var(--red-soft); color: #8f1d16; }
+    .badge--green { background: var(--green-soft); color: var(--green-ink); }
+    .badge--violet { background: var(--violet-soft); color: var(--violet-ink); }
+    .empty-row td { text-align: center; color: var(--muted); padding: 22px 12px; cursor: default; }
+
+    .sources { font-size: 13px; color: var(--ink-soft); }
+    .sources ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .sources li strong { color: var(--ink); }
+    .sources .src-note {
+      margin-top: 12px; padding: 11px 13px; border-radius: 14px; background: var(--bg);
+      border: 1px solid var(--line); font-size: 12.5px; color: var(--ink-soft);
+    }
+    .sources .src-note b { color: var(--ink); }
+    .sources a { overflow-wrap: anywhere; }
+
+    .site-footer { border-top: 1px solid var(--line); margin-top: 6px; padding: 22px 0 34px; }
+    .site-footer .inner { width: min(1160px, 100% - 32px); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+    .site-footer a { color: var(--ink-soft); font-weight: 700; text-decoration: none; }
+    .site-footer a:hover { color: var(--accent-ink); }
+
+    .noscript-note { width: min(1160px, 100% - 32px); margin: 12px auto 0; padding: 11px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; }
+
+    @media (max-width: 880px) {
+      .criteria__grid { grid-template-columns: 1fr; gap: 12px; }
+      .topbar__title { font-size: 14px; }
+    }
+    @media (max-width: 620px) {
+      .wrap, .topbar__inner, .site-footer .inner { width: min(1160px, 100% - 24px); }
+      .hero { padding: 18px 0 2px; }
+      .lede { font-size: 13.5px; margin-top: 8px; }
+      .stats { display: none; }
+      .topbar__title { display: none; }
+      .card { border-radius: 18px; margin-top: 12px; }
+      .map { height: clamp(380px, 60vh, 480px); }
+      .chip { font-size: 12.5px; padding: 8px 12px; }
+      .chips__hint { width: 100%; }
+      .topbar__inner { padding: 6px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+  <style>
+    /* ---------- 시흥 자전거여행 지도 전용 ---------- */
+    .share-btn { margin-left: auto; cursor: pointer; }
+    .pin--teal { background: #0d9893; }
+    .pin--orange { background: #f07a1a; }
+    .pin--navy { background: #2e4278; }
+    .pin--pink { background: #d9688a; }
+    .pin span { font-size: 12px; font-weight: 900; color: #fff; letter-spacing: -.02em; line-height: 1; }
+    .pin span.pin-emoji { font-size: 14px; }
+    .badge--teal { background: #dcf5f2; color: #0b6e67; }
+    .badge--orange { background: #ffe9d6; color: #a44c08; }
+    .badge--navy { background: #e3e9fb; color: #2a3f7c; }
+    .badge--pink { background: #ffe1ea; color: #a8395f; }
+    .pop__cat--teal { background: #dcf5f2; color: #0b6e67; }
+    .pop__cat--orange { background: #ffe9d6; color: #a44c08; }
+    .pop__cat--navy { background: #e3e9fb; color: #2a3f7c; }
+    .pop__cat--pink { background: #ffe1ea; color: #a8395f; }
+    .chip[data-filter="route"].is-on { border-color: #0d9893; background: #dcf5f2; color: #0b6e67; }
+    .chip[data-filter="spot"].is-on { border-color: #d9688a; background: #ffe1ea; color: #a8395f; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 2px 0; font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { display: inline-block; width: 24px; height: 5px; border-radius: 999px; }
+    .legend i.l-teal { background: #0d9893; }
+    .legend i.l-orange { background: #f07a1a; }
+    .legend i.l-aux { background: repeating-linear-gradient(90deg, #3caca4 0 5px, transparent 5px 9px); }
+    .route-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .route-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 11px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+    .route-steps .step-no { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900; color: #fff; background: var(--accent); letter-spacing: -.02em; }
+    .route-steps .step-no.step-teal { background: #0d9893; }
+    .route-steps .step-no.step-orange { background: #f07a1a; }
+    .route-steps strong { color: var(--ink); font-weight: 800; display: block; margin-bottom: 2px; }
+    .route-steps .sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); z-index: 999; background: #16213a; color: #fff; font-size: 13px; font-weight: 700; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; max-width: calc(100vw - 32px); text-align: center; width: max-content; }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 620px) {
+      .share-btn { font-size: 12px; padding: 7px 11px; }
+      .topbar__inner { flex-wrap: nowrap; }
+    }
+  </style>
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="back" href="index.html">← 시흥 뭉이네 라운지로 돌아가기</a>
+      <span class="topbar__title">🚲 우리동네 자전거여행</span>
+      <button type="button" class="back share-btn" id="shareBtn" aria-label="이 페이지 공유하기">🔗 공유하기</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">시흥시 · 자전거로 떠나는 하천 여행</p>
+      <h1 id="pageTitle">우리동네 <em>자전거여행</em><br>시흥시청역 → 갯골 하천길</h1>
+      <p class="lede">시흥시청역에서 출발해 <strong>장현천</strong> 하천변을 따라 북쪽으로, <strong>보통천 자전거길</strong>로 갈아타 <strong>시흥갯골생태공원</strong>까지 이어지는 <strong>4.3km · 약 16분</strong> 하천 자전거 코스예요. 지도 핀을 누르면 지점 안내와 카카오·네이버 지도 길찾기가 열립니다.</p>
+      <div class="stats" aria-label="코스 요약">
+        <span class="stat"><span class="dot" style="background:#0d9893" aria-hidden="true"></span>🚲 하천길 코스 <b>4.3km · 약 16분</b></span>
+        <span class="stat"><span class="dot" style="background:#f07a1a" aria-hidden="true"></span>🛣 직통 큰길 코스 <b>3.7km · 약 13분</b></span>
+        <span class="stat"><span class="dot" style="background:#d9688a" aria-hidden="true"></span>🌸 연꽃마을·관곡지 연계</span>
+      </div>
+      <p class="notice">※ 자전거는 안전모를 쓰고, 하천길에서는 보행자를 배려해 서행해 주세요. 코스 거리·시간은 자전거 내비 기준 참고값이에요.</p>
+    </section>
+
+    <section class="card" id="mapCard" aria-label="지도와 표시 지점">
+      <div class="chips" role="group" aria-label="지도에 표시할 지점 고르기">
+        <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">전체 <b>8</b></button>
+        <button type="button" class="chip" data-filter="route" aria-pressed="false">🚲 코스 지점 <b>4</b></button>
+        <button type="button" class="chip" data-filter="spot" aria-pressed="false">🌸 연계 명소 <b>4</b></button>
+        <span class="chips__hint">버튼을 누르면 지도 핀과 아래 목록이 함께 바뀌어요.</span>
+      </div>
+      <div id="map" class="map" role="region" aria-label="시흥시청역에서 갯골생태공원까지 자전거 하천길 코스 지도"></div>
+      <div class="legend" aria-label="지도 선 안내">
+        <span><i class="l-teal" aria-hidden="true"></i>장현천 하천변 2.0km</span>
+        <span><i class="l-orange" aria-hidden="true"></i>보통천 자전거길 2.3km</span>
+        <span><i class="l-aux" aria-hidden="true"></i>시흥능곡역 → 장현천 연계 길 약 1.4km</span>
+      </div>
+      <p class="map__note">지도 © OpenStreetMap contributors · 핀을 누르면 지점 안내와 카카오·네이버 지도 링크가 열립니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="listTitle">
+      <div class="table-head">
+        <h2 id="listTitle">🚲 자전거여행 지점 목록 <span class="count" id="rowCount" aria-live="polite"></span></h2>
+        <p>표의 행을 누르면 지도에서 그 위치로 이동하고 상세 정보가 열립니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">지점</th>
+              <th scope="col">위치</th>
+              <th scope="col">거리 · 시간</th>
+              <th scope="col">안내</th>
+              <th scope="col">길찾기</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card criteria" aria-labelledby="critTitle">
+      <div class="criteria__grid">
+        <div>
+          <h2 id="critTitle">🚲 코스 한눈에 보기</h2>
+          <ol class="route-steps">
+            <li><span class="step-no">출발</span><span><strong>시흥시청역 (서해선)</strong>역에서 장현천 방향으로 출발<span class="sub">총 4.3km · 약 16분</span></span></li>
+            <li><span class="step-no step-teal">1</span><span><strong>장현천 하천변 — 2.0km · 약 8분</strong>하천변 길을 따라 북서쪽으로, 330 아래(연성IC 서측)를 통과해요.<span class="sub">하천 합류부에서 보통천 자전거길로 갈아타요</span></span></li>
+            <li><span class="step-no step-orange">2</span><span><strong>보통천 자전거길 — 2.3km · 약 8분</strong>자전거길을 따라 서쪽으로 이어져요.<span class="sub">시흥갯골생태공원까지 이어지는 구간</span></span></li>
+            <li><span class="step-no step-orange">도착</span><span><strong>시흥갯골생태공원</strong>갯골 습지·탐방로·흔들전망대<span class="sub">경기 시흥시 동서로 287</span></span></li>
+          </ol>
+        </div>
+        <aside class="side-box" aria-label="다른 코스와 안내">
+          <h3>이런 코스도 있어요</h3>
+          <ul>
+            <li><b>직통 큰길 코스</b> — 시청로·동서로로 바로 이어지는 3.7km · 약 13분</li>
+            <li><b>시흥능곡역 출발</b> — 능곡역 → 장현천 하천길 북쪽 약 1.4km → 시흥시청역 방향으로 합류</li>
+            <li><b>연꽃마을 · 관곡지 · 연꽃테마파크</b> — 보통천 자전거길(그린웨이)과 이어져 연꽃 명소까지 (7~8월 절정, 10월 초까지)</li>
+          </ul>
+          <div class="warn">⚠️ 하천길은 비 온 뒤 미끄러울 수 있고, 저녁에는 어두워요. 라이트·안전모를 챙기고 보행자와 부딪히지 않게 서행해 주세요.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card sources" aria-labelledby="srcTitle">
+      <h2 id="srcTitle">📚 안내 · 출처</h2>
+      <ul>
+        <li><strong>코스 거리·시간</strong> — 자전거 내비 기준 참고값이에요. 장현천 하천변 2.0km·약 8분 + 보통천 자전거길 2.3km·약 8분 = 총 4.3km·약 16분.</li>
+        <li><strong>직통 큰길 코스</strong> — 시청로·동서로를 따라 바로 가는 길 3.7km·약 13분.</li>
+        <li><strong>지도 데이터</strong> — © OpenStreetMap contributors. 선은 하천·자전거길을 따라 그린 참고용 노선이에요.</li>
+        <li><strong>길찾기</strong> — 각 지점의 카카오맵·네이버지도 링크로 실제 길을 확인해 주세요.</li>
+      </ul>
+      <div class="src-note">
+        <b>안내:</b> 이 지도는 산책·자전거 여행을 돕기 위해 정리한 참고 자료입니다. 현장 안내판과 자전거 통행 안내를 우선으로 확인해 주세요.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>© 2027 시흥 뭉이네 라운지 · 우리동네 자전거여행</p>
+      <p data-visit-counter hidden title="익명 누적 방문 수 · 쿠키 없음">방문 <span data-visit-count>0</span>회</p>
+      <p><a href="pet-map.html">🐾 반려동물 동반 산책 지도</a> · <a href="neunggok-parking-map.html">🗺️ 주정차 CCTV 지도</a> · <a href="index.html">← 홈으로</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript-note">지도와 목록은 자바스크립트를 켜면 볼 수 있어요.</p></noscript>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    /* 하천·자전거길을 따라 그린 코스 선 (OpenStreetMap 자료를 바탕으로 단순화) */
+    var ROUTE1 = [[37.38156,126.80595],[37.38154,126.80542],[37.38272,126.80476],[37.38345,126.80373],[37.38369,126.80054],[37.38383,126.8003],[37.38474,126.79965],[37.38516,126.79955],[37.38763,126.7978],[37.39044,126.7965]];
+    var ROUTE2 = [[37.39047,126.79632],[37.39131,126.79492],[37.39176,126.7945],[37.39235,126.79277],[37.39324,126.79124],[37.39357,126.79094],[37.39455,126.79046],[37.39482,126.79003],[37.3955,126.78955],[37.39456,126.78811],[37.39292,126.78609],[37.39152,126.78492],[37.39096,126.78511],[37.39074,126.78502],[37.38972,126.78397],[37.38933,126.78428],[37.38923,126.78417],[37.38949,126.7837],[37.38878,126.78271],[37.38903,126.78255],[37.38961,126.78308],[37.39071,126.78203],[37.39089,126.78151],[37.39069,126.78098]];
+    var ROUTE_AUX = [[37.36995,126.80872],[37.37049,126.80844],[37.37144,126.80844],[37.37187,126.80834],[37.37301,126.80765],[37.37346,126.80787],[37.37384,126.80782],[37.37687,126.8065],[37.37746,126.80649],[37.37784,126.80635],[37.3789,126.80505],[37.37922,126.80492],[37.37975,126.80505],[37.38091,126.8056],[37.38154,126.80542]];
+
+    var ITEMS = [
+      { id: "start", kind: "route", name: "시흥시청역 (서해선) · 출발", where: "장현동",
+        addr: "경기 시흥시 장현동 · 서해선 시흥시청역", dist: "출발", time: "",
+        info: "역에서 장현천 방향으로 출발", lat: 37.38156, lng: 126.80595,
+        glyph: "출", cls: "teal", cat: "🚉 출발", badge: "🚉 출발" },
+      { id: "jang", kind: "route", name: "장현천 하천변", where: "장현동",
+        addr: "장현천 하천변 자전거길", dist: "2.0km", time: "약 8분",
+        info: "하천변 길을 따라 북서쪽으로 · 330 아래(연성IC 서측) 통과", lat: 37.38474, lng: 126.79965,
+        glyph: "1", cls: "teal", cat: "🚲 하천길 구간", badge: "🚲 하천길 1" },
+      { id: "botong", kind: "route", name: "보통천 자전거길", where: "하중동",
+        addr: "보통천 자전거길 (그린웨이)", dist: "2.3km", time: "약 8분",
+        info: "하천 합류부에서 자전거길로 갈아타고 서쪽 갯골 방향으로", lat: 37.3955, lng: 126.78955,
+        glyph: "2", cls: "orange", cat: "🚲 하천길 구간", badge: "🚲 하천길 2" },
+      { id: "gaetgol", kind: "route", name: "시흥갯골생태공원 · 도착", where: "장곡동",
+        addr: "경기 시흥시 동서로 287", dist: "총 4.3km", time: "약 16분",
+        info: "갯골 습지 · 탐방로 · 흔들전망대", lat: 37.39069, lng: 126.78098,
+        glyph: "도", cls: "orange", cat: "🏁 도착", badge: "🏁 도착" },
+      { id: "neung", kind: "spot", name: "시흥능곡역 (서해선) · 연계 출발", where: "능곡동",
+        addr: "경기 시흥시 능곡동 · 서해선 시흥능곡역", dist: "약 1.4km", time: "약 6분",
+        info: "능곡역 → 장현천 하천길 북쪽 → 시흥시청역 방향으로 합류", lat: 37.36995, lng: 126.80872,
+        glyph: "능", cls: "navy", cat: "🚉 연계 출발", badge: "🚉 연계 출발" },
+      { id: "lotus-village", kind: "spot", name: "연꽃마을", where: "하상동",
+        addr: "하상동 대우삼호아파트 일대", dist: "", time: "",
+        info: "연꽃테마파크 · 관곡지와 이어지는 마을", lat: 37.3943, lng: 126.8125,
+        glyph: "🌸", cls: "pink", cat: "🌸 연계 명소", badge: "🌸 연계 명소" },
+      { id: "gwan", kind: "spot", name: "관곡지", where: "하중동",
+        addr: "시흥시 하중동 관곡지", dist: "", time: "",
+        info: "연꽃 명소 · 7~8월 절정, 10월 초까지", lat: 37.40238, lng: 126.80428,
+        glyph: "🌸", cls: "pink", cat: "🌸 연계 명소", badge: "🌸 연계 명소" },
+      { id: "lotus-park", kind: "spot", name: "연꽃테마파크", where: "하중동",
+        addr: "관곡지 옆 연꽃 공원", dist: "", time: "",
+        info: "관곡지와 나란히 있는 연꽃 테마 공원", lat: 37.40238, lng: 126.80842,
+        glyph: "🌸", cls: "pink", cat: "🌸 연계 명소", badge: "🌸 연계 명소" }
+    ];
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    ITEMS.forEach(function (it, idx) { it.idx = idx; });
+
+    function mapLinks(it) {
+      return {
+        kakaoMap: "https://map.kakao.com/link/map/" + encodeURIComponent(it.name) + "," + it.lat + "," + it.lng,
+        kakaoTo: "https://map.kakao.com/link/to/" + encodeURIComponent(it.name) + "," + it.lat + "," + it.lng,
+        naver: "https://map.naver.com/p/search/" + encodeURIComponent(it.name + " " + it.addr)
+      };
+    }
+
+    // ---------- Map ----------
+    var map = L.map("map", { scrollWheelZoom: false, zoomControl: true }).setView([37.3860, 126.7960], 14);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    L.control.scale({ imperial: false }).addTo(map);
+
+    // 코스 선 (흰 테두리 → 색 선)
+    function casing(line, weight) {
+      L.polyline(line, { color: "#ffffff", weight: weight + 4, opacity: 0.95, lineCap: "round", lineJoin: "round" }).addTo(map);
+    }
+    casing(ROUTE1, 6);
+    casing(ROUTE2, 6);
+    L.polyline(ROUTE1, { color: "#0d9893", weight: 6, opacity: 0.95, lineCap: "round", lineJoin: "round" }).addTo(map);
+    L.polyline(ROUTE2, { color: "#f07a1a", weight: 6, opacity: 0.95, lineCap: "round", lineJoin: "round" }).addTo(map);
+    var auxLine = L.polyline(ROUTE_AUX, { color: "#3caca4", weight: 4, opacity: 0.9, dashArray: "8 7", lineCap: "round" }).addTo(map);
+
+    var groups = { route: L.layerGroup(), spot: L.layerGroup() };
+    var markers = {};
+
+    function iconFor(it) {
+      var emoji = it.glyph.length > 1 || /[\u{1F300}-\u{1FAFF}]/u.test(it.glyph);
+      return L.divIcon({
+        className: "pin-wrap",
+        html: '<div class="pin pin--' + it.cls + '"><span' + (emoji ? ' class="pin-emoji"' : "") + ">" + esc(it.glyph) + "</span></div>",
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    function popupHtml(it) {
+      var rows = [["위치", it.addr]];
+      if (it.dist || it.time) rows.push(["거리·시간", [it.dist, it.time].filter(function (v) { return v; }).join(" · ")]);
+      if (it.info) rows.push(["안내", it.info]);
+      var dl = rows.map(function (r) {
+        return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>";
+      }).join("");
+      var L2 = mapLinks(it);
+      return '<div class="pop">' +
+        '<span class="pop__cat pop__cat--' + it.cls + '">' + esc(it.cat) + (it.where ? " · " + esc(it.where) : "") + "</span>" +
+        "<h3>" + esc(it.name) + "</h3>" +
+        "<dl>" + dl + "</dl>" +
+        '<div class="pop__links">' +
+        '<a href="' + L2.kakaoMap + '" target="_blank" rel="noopener noreferrer">카카오맵 보기</a>' +
+        '<a href="' + L2.kakaoTo + '" target="_blank" rel="noopener noreferrer">카카오 길찾기</a>' +
+        '<a href="' + L2.naver + '" target="_blank" rel="noopener noreferrer">네이버지도</a>' +
+        "</div></div>";
+    }
+
+    ITEMS.forEach(function (it) {
+      var m = L.marker([it.lat, it.lng], { icon: iconFor(it), title: it.name, alt: it.name });
+      m.bindPopup(popupHtml(it), { maxWidth: 300, minWidth: 230, autoPanPadding: [18, 18] });
+      m.on("click", function () { highlightRow(it.idx); });
+      markers[it.idx] = m;
+      groups[it.kind].addLayer(m);
+    });
+
+    // ---------- Filter chips ----------
+    var state = { filter: "all" };
+    function activeItems() {
+      return ITEMS.filter(function (it) { return state.filter === "all" || it.kind === state.filter; });
+    }
+    function fitActive() {
+      var pts = activeItems().map(function (it) { return [it.lat, it.lng]; });
+      if (!pts.length) return;
+      map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15 });
+    }
+
+    var chipBtns = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
+    function setFilter(f) {
+      state.filter = f;
+      chipBtns.forEach(function (b) {
+        var on = b.getAttribute("data-filter") === f;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      ["route", "spot"].forEach(function (kind) {
+        var show = f === "all" || f === kind;
+        if (show) {
+          if (!map.hasLayer(groups[kind])) groups[kind].addTo(map);
+        } else if (map.hasLayer(groups[kind])) {
+          map.removeLayer(groups[kind]);
+        }
+      });
+      auxLine.setStyle({ opacity: f === "spot" ? 0.45 : 0.9 });
+      renderTable();
+      fitActive();
+    }
+    chipBtns.forEach(function (b) {
+      b.addEventListener("click", function () { setFilter(b.getAttribute("data-filter")); });
+    });
+
+    // ---------- Table ----------
+    var rowsEl = document.getElementById("rows");
+    var countEl = document.getElementById("rowCount");
+    function renderTable() {
+      var list = activeItems();
+      countEl.textContent = list.length + "곳";
+      if (!list.length) {
+        rowsEl.innerHTML = '<tr class="empty-row"><td colspan="6">표시할 지점이 없어요. 위 버튼에서 다른 항목을 골라 보세요.</td></tr>';
+        return;
+      }
+      rowsEl.innerHTML = list.map(function (it) {
+        var L2 = mapLinks(it);
+        var dt = [it.dist, it.time].filter(function (v) { return v; }).join(" · ") || "—";
+        return '<tr tabindex="0" role="button" data-id="' + it.idx + '" aria-label="' + esc(it.name + " 위치 보기") + '">' +
+          "<td><span class=\"badge badge--" + it.cls + "\">" + esc(it.badge) + "</span></td>" +
+          '<td class="name">' + esc(it.name) + (it.where ? "<small>" + esc(it.where) + "</small>" : "") + "</td>" +
+          '<td class="addr">' + esc(it.addr) + "</td>" +
+          '<td class="ops">' + esc(dt) + "</td>" +
+          '<td class="info">' + esc(it.info || "—") + "</td>" +
+          '<td class="links"><a href="' + L2.kakaoTo + '" target="_blank" rel="noopener noreferrer">카카오 길찾기</a><a href="' + L2.naver + '" target="_blank" rel="noopener noreferrer">네이버지도</a></td>' +
+          "</tr>";
+      }).join("");
+    }
+    function highlightRow(id) {
+      Array.prototype.forEach.call(rowsEl.querySelectorAll("tr"), function (tr) {
+        tr.classList.toggle("is-active", tr.getAttribute("data-id") === String(id));
+      });
+    }
+    function focusItem(it) {
+      if (!(state.filter === "all" || state.filter === it.kind)) setFilter("all");
+      var m = markers[it.idx];
+      if (!m) return;
+      var card = document.getElementById("mapCard");
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      map.flyTo([it.lat, it.lng], 16, { duration: 0.55 });
+      m.openPopup();
+      highlightRow(it.idx);
+    }
+    rowsEl.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) return;
+      var tr = e.target.closest ? e.target.closest("tr[data-id]") : null;
+      if (!tr) return;
+      focusItem(ITEMS[Number(tr.getAttribute("data-id"))]);
+    });
+    rowsEl.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var tr = e.target.closest ? e.target.closest("tr[data-id]") : null;
+      if (!tr) return;
+      e.preventDefault();
+      focusItem(ITEMS[Number(tr.getAttribute("data-id"))]);
+    });
+
+    // ---------- Init ----------
+    groups.route.addTo(map);
+    groups.spot.addTo(map);
+    renderTable();
+    fitActive();
+    window.addEventListener("resize", function () { map.invalidateSize(); }, { passive: true });
+    setTimeout(function () { map.invalidateSize(); }, 250);
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    var btn = document.getElementById("shareBtn");
+    var toast = document.getElementById("toast");
+    var timer = null;
+    function say(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { toast.classList.remove("is-visible"); }, 3200);
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var url = location.href.split("#")[0];
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: "우리동네 자전거여행 — 시흥시청역→갯골 하천길 코스", url: url }).catch(function () {});
+        return;
+      }
+      var ok = function () { say("페이지 주소를 복사했어요. 카카오톡·문자에 붙여넣어 보내 보세요."); };
+      var fail = function () { say("주소를 복사하지 못했어요. 주소창의 주소를 복사해 주세요."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, function () { if (fallbackCopy(url)) ok(); else fail(); });
+      } else if (fallbackCopy(url)) ok(); else fail();
+    });
+  })();
+  </script>
+  <script src="visit-counter.js?v=20270101" data-visit-key="bike-map"></script>
+</body>
+</html>

@@ -289,6 +289,12 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; }
     }
+
+    /* 이 페이지 공유하기 버튼 */
+    .share-btn { margin-left: auto; cursor: pointer; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); z-index: 999; background: #16213a; color: #fff; font-size: 13px; font-weight: 700; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s; max-width: calc(100vw - 32px); text-align: center; width: max-content; }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 620px) { .share-btn { font-size: 12px; padding: 7px 11px; } }
   </style>
 </head>
 <body>
@@ -296,6 +302,7 @@
     <div class="topbar__inner">
       <a class="back" href="index.html">← 시흥 뭉이네 라운지로 돌아가기</a>
       <span class="topbar__title">🐾 시흥 반려동물 동반 산책·카페 지도</span>
+      <button type="button" class="back share-btn" id="shareBtn" aria-label="이 페이지 공유하기">🔗 공유하기</button>
     </div>
   </header>
 
@@ -634,6 +641,49 @@
     fitActive();
     window.addEventListener("resize", function () { map.invalidateSize(); }, { passive: true });
     setTimeout(function () { map.invalidateSize(); }, 250);
+  })();
+  </script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+  (function () {
+    "use strict";
+    var btn = document.getElementById("shareBtn");
+    var toast = document.getElementById("toast");
+    var timer = null;
+    function say(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { toast.classList.remove("is-visible"); }, 3200);
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var url = location.href.split("#")[0];
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+        return;
+      }
+      var ok = function () { say("페이지 주소를 복사했어요. 카카오톡·문자에 붙여넣어 보내 보세요."); };
+      var fail = function () { say("주소를 복사하지 못했어요. 주소창의 주소를 복사해 주세요."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, function () { if (fallbackCopy(url)) ok(); else fail(); });
+      } else if (fallbackCopy(url)) ok(); else fail();
+    });
   })();
   </script>
   <script src="visit-counter.js?v=20270101" data-visit-key="pet-map"></script>
