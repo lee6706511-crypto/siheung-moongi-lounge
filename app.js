@@ -1054,10 +1054,8 @@
       '">🏪 여기 내 가게가 있나요? 사장님 정보 수정 · 대표 사진 등록 문의 →</button>' +
       "</section>" +
       '<p class="panel__note">사진은 공개 지도 등록 이미지 참고용이며, 사장님 요청 시 대표 사진으로 즉시 교체·내림 처리됩니다.</p>' +
+      /* 2027-01-02 사용자 요청으로 ‘입점·광고 문의하기’ 버튼 숨김 */
       '<div class="panel__actions">' +
-      '<button class="btn btn--primary" type="button" data-inquiry data-type="' +
-      esc(unit) +
-      '">입점·광고 문의하기</button>' +
       '<button class="btn btn--ghost" type="button" data-panel-close>닫기</button>' +
       "</div>" +
       "</div>";
@@ -1103,6 +1101,14 @@
 
     var p = typeof preset === "string" ? { type: preset } : preset || {};
     state.inquirySubject = p.subject || "";
+
+    /* 제목·배지: 문의 종류(사장님 정보 수정 등)에 맞춰 바꿔 표시 */
+    var titleEl = $("[data-inquiry-title]", els.panelContent || document);
+    var badgeEl = $("[data-inquiry-badge]", els.panelContent || document);
+    if (p.subject) {
+      if (titleEl) titleEl.textContent = p.subject;
+      if (badgeEl) badgeEl.textContent = "사장님 문의";
+    }
 
     if (p.type) {
       var sel = document.getElementById("inqType");
@@ -1159,7 +1165,7 @@
   function inquirySubjectText(d) {
     return state.inquirySubject
       ? state.inquirySubject + " — " + (d.shop || d.type)
-      : "광고·입점 문의 — " + (d.shop || d.type + " 문의");
+      : "문의 — " + (d.shop || d.type + " 문의");
   }
 
   function inquiryText(d) {
